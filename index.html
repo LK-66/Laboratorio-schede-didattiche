@@ -10,70 +10,406 @@
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap">
 <style>
-:root{--bg:#F6F8FC;--card:#fff;--ink:#1F2A3A;--ink2:#5B6778;--line:#E2E7EF;--acc:#2457A6;--acc2:#E6EEFB}
+:root{--bg:#F6F8FC;--card:#fff;--ink:#1F2A3A;--ink2:#5B6778;--line:#E2E7EF;--acc:#2457A6;--acc2:#E6EEFB;--ok:#1F8A4C;--ko:#C62F3A}
 *{box-sizing:border-box}
+[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,"Segoe UI",system-ui,sans-serif;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button,input,select{font:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:22px 18px 50px}
 header{background:linear-gradient(135deg,#fff 0%,#fdeef0 55%,#eaf1fc 100%);border:1px solid var(--line);border-radius:16px;padding:22px 22px 18px;display:flex;gap:16px;align-items:center;flex-wrap:wrap}
 header .logo{font-size:44px;line-height:1}
 header h1{margin:0;font-size:clamp(1.5rem,4vw,2rem);font-weight:800;letter-spacing:-.3px}
 header p{margin:2px 0 0;color:var(--ink2)}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 6px}
-.search{flex:1 1 260px;max-width:420px;font:inherit;padding:10px 14px;border:1px solid #c8d0dc;border-radius:12px;background:#fff}
-.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font:inherit;font-weight:700;color:var(--ink2);cursor:pointer}
+.search{flex:1 1 240px;max-width:380px;padding:10px 14px;border:1px solid #c8d0dc;border-radius:12px;background:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 14px;font-weight:700;color:var(--ink2);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-h2.subj{display:flex;align-items:center;gap:10px;font-size:1.3rem;margin:26px 0 10px}
+h2.subj{display:flex;align-items:center;gap:10px;font-size:1.35rem;margin:28px 0 10px}
 h2.subj .n{font-size:.8rem;background:#fff;border:1px solid var(--line);border-radius:99px;padding:1px 9px;color:var(--ink2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
-a.card{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-top:5px solid var(--k,var(--acc));border-radius:14px;padding:14px 16px;box-shadow:0 1px 2px #0000000a;transition:transform .15s,box-shadow .15s}
-a.card:hover,a.card:focus-visible{transform:translateY(-2px);box-shadow:0 8px 20px #0000001a;outline:none}
-.card .top{display:flex;gap:10px;align-items:center}
-.card .em{font-size:32px;line-height:1}
-.card b{font-size:1.08rem;line-height:1.25}
-.card .lv{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--k,var(--acc))}
-.card p{margin:0;color:var(--ink2);font-size:.93rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.card .bd{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px}
-.card .bd span{font-size:.78rem;font-weight:700;background:var(--bg);border:1px solid var(--line);border-radius:99px;padding:1px 8px;color:var(--ink2)}
+.topics{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.topic{background:var(--card);border:1px solid var(--line);border-top:5px solid var(--k,var(--acc));border-radius:14px;padding:14px 16px 16px;box-shadow:0 1px 2px #0000000a;display:flex;flex-direction:column;gap:10px}
+.topic h3{margin:0;font-size:1.12rem;line-height:1.25;display:flex;align-items:flex-start;gap:8px}
+.topic h3 .when{margin-left:auto;font-size:.75rem;font-weight:700;color:var(--ink2);white-space:nowrap;padding-top:3px}
+a.dash{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--k,var(--acc)) 9%,#fff);border:2px solid color-mix(in srgb,var(--k,var(--acc)) 30%,#fff);border-radius:12px;padding:9px 12px;font-weight:800}
+a.dash:hover,a.dash:focus-visible{border-color:var(--k,var(--acc));outline:none}
+a.dash .em{font-size:28px;line-height:1}
+a.dash small{display:block;font-weight:600;color:var(--ink2);font-size:.8rem}
+.files{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.file{position:relative;border:1px solid var(--line);border-radius:10px;background:#fff;overflow:hidden;display:flex;flex-direction:column}
+.file .th{aspect-ratio:1;display:grid;place-items:center;background:var(--bg);cursor:pointer;border:0;padding:0;width:100%}
+.file .th img{width:100%;height:100%;object-fit:cover;display:block}
+.file .th .ic{font-size:38px}
+.file .nm{font-size:.76rem;font-weight:700;padding:4px 6px 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file .act{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 4px 6px}
+.file .act a{font-size:.75rem;font-weight:700;color:var(--acc);text-decoration:none}
+.ed{display:none;gap:4px}
+.teach .ed{display:inline-flex}
+.teach .files{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
+.file .act{flex-wrap:wrap;gap:2px}
+.ed button{border:1px solid var(--line);background:#fff;border-radius:7px;padding:1px 6px;font-size:.78rem;cursor:pointer}
+.ed button.del:hover{border-color:var(--ko);color:var(--ko)}
 .empty{color:var(--ink2);font-style:italic;margin-top:20px}
-footer{margin-top:36px;color:var(--ink2);font-size:.85rem;text-align:center}
+footer{margin-top:36px;color:var(--ink2);font-size:.85rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.linkbtn{background:none;border:0;color:var(--ink2);text-decoration:underline;cursor:pointer;font-size:.85rem}
+/* area docente */
+.panel{background:#fff;border:2px solid var(--acc);border-radius:16px;padding:16px 18px;margin:18px 0 0;display:flex;flex-direction:column;gap:12px}
+.panel h2{margin:0;font-size:1.2rem;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.panel h2 .sp{flex:1}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+.fld{display:flex;flex-direction:column;gap:3px;flex:1 1 200px}
+.fld label{font-weight:700;font-size:.88rem}
+.fld input,.fld select{padding:8px 10px;border:1px solid #c8d0dc;border-radius:10px;background:#fff;width:100%}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.drop{display:block;border:2px dashed #b9c3d3;border-radius:14px;padding:18px;text-align:center;background:var(--bg);cursor:pointer}
+.drop.over{border-color:var(--acc);background:var(--acc2)}
+.drop b{display:block}
+.drop small{color:var(--ink2)}
+.queue{display:flex;flex-direction:column;gap:6px}
+.q{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:6px 8px;font-size:.9rem}
+.q .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.q input{flex:1;min-width:120px;padding:4px 8px;border:1px solid #c8d0dc;border-radius:8px}
+.q .st{font-weight:700;font-size:.8rem;white-space:nowrap}
+.q .st.ok{color:var(--ok)}.q .st.ko{color:var(--ko)}
+.note{font-size:.9rem;color:var(--ink2);margin:0}
+.msg{font-weight:700}
+.msg.ok{color:var(--ok)}.msg.ko{color:var(--ko)}
+details.help{background:var(--bg);border-radius:10px;padding:8px 12px}
+details.help summary{cursor:pointer;font-weight:700}
+details.help ol{margin:6px 0;padding-left:1.3rem}
+/* finestre */
+.lb{position:fixed;inset:0;z-index:40;background:rgba(20,22,40,.88);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;gap:10px}
+.lb img{max-width:100%;max-height:82vh;border-radius:10px;background:#fff}
+.lb .bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.lb .bar a,.lb .bar button{background:#fff;color:var(--ink);border:0;border-radius:10px;padding:8px 14px;font-weight:700;text-decoration:none;cursor:pointer}
+.lb .cap{color:#fff;font-weight:700;text-align:center}
+.dlg{position:fixed;inset:0;z-index:45;background:rgba(20,22,40,.5);display:grid;place-items:center;padding:16px}
+.dlg .box{background:#fff;border-radius:16px;padding:18px;max-width:440px;width:100%;display:flex;flex-direction:column;gap:12px}
+.dlg h3{margin:0}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-weight:700;z-index:50;max-width:90vw}
+@media (max-width:620px){.topics{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="wrap" id="wrap">
   <header>
     <span class="logo" aria-hidden="true">📚</span>
-    <div><h1>Schede didattiche</h1><p>Scegli una scheda: leggi, ascolta, guarda i disegni e mettiti alla prova con quiz e mappe.</p></div>
+    <div><h1>Schede didattiche</h1><p>Scegli una materia e un argomento: apri la scheda interattiva e guarda i materiali da studiare.</p></div>
   </header>
+
+  <!-- ================= AREA DOCENTE ================= -->
+  <section class="panel" id="teach" hidden>
+    <h2>🔒 Area docente <span class="sp"></span><button class="btn" id="t-forget" hidden title="Cancella la chiave da questo browser">Scollega questo browser</button><button class="btn" id="t-out">Chiudi</button></h2>
+    <div id="t-login">
+      <p class="note">Per aggiungere materiale serve la chiave GitHub (token) di questo repository. Resta salvata solo in questo browser.</p>
+      <div class="row"><div class="fld"><label for="t-token">Chiave GitHub (token)</label><input id="t-token" type="password" autocomplete="off" placeholder="github_pat_…"></div><button class="btn pri" id="t-save">Entra</button></div>
+      <p class="msg" id="t-lmsg"></p>
+      <details class="help"><summary>Come creo la chiave? (una volta sola, 3 minuti)</summary><ol>
+        <li>Apri <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (accedi con il tuo account).</li>
+        <li><b>Token name:</b> «Schede didattiche». <b>Expiration:</b> scegli una durata lunga (per esempio 1 anno).</li>
+        <li><b>Repository access:</b> «Only select repositories» → scegli <b>Laboratorio-schede-didattiche</b>.</li>
+        <li><b>Permissions → Repository permissions → Contents:</b> «Read and write».</li>
+        <li>Premi <b>Generate token</b>, copia la chiave (inizia con <code>github_pat_</code>) e incollala qui sopra.</li>
+      </ol><p class="note">Non dare la chiave a nessuno: chi la ha può modificare il sito.</p></details>
+    </div>
+    <div id="t-work" hidden>
+      <div class="row">
+        <div class="fld"><label for="t-subj">Materia</label><select id="t-subj"></select></div>
+        <div class="fld" id="t-subj-new-w" hidden><label for="t-subj-new">Nuova materia</label><input id="t-subj-new" placeholder="es. Storia"></div>
+      </div>
+      <div class="row">
+        <div class="fld"><label for="t-topic">Argomento</label><select id="t-topic"></select></div>
+        <div class="fld" id="t-topic-new-w" hidden><label for="t-topic-new">Nuovo argomento</label><input id="t-topic-new" placeholder="es. Il Rinascimento"></div>
+      </div>
+      <label class="drop" id="t-drop" for="t-file"><b>Trascina qui i file o tocca per sceglierli</b><small>Dash HTML (esportate dal Laboratorio o altri artefatti HTML) · immagini PNG e JPEG · PDF · max 25 MB per file</small>
+        <input type="file" id="t-file" multiple accept=".html,.htm,.png,.jpg,.jpeg,.pdf,text/html,image/png,image/jpeg,application/pdf" hidden></label>
+      <div class="queue" id="t-queue"></div>
+      <div class="row"><button class="btn pri" id="t-go" disabled>Carica</button><span class="msg" id="t-msg"></span></div>
+      <p class="note">Dopo il caricamento gli allievi vedono le novità entro 1–2 minuti. Su ogni file e scheda trovi ✎ per rinominare, ⇄ per spostare e 🗑 per togliere.</p>
+    </div>
+  </section>
+
   <div class="tools">
-    <input class="search" id="q" type="search" placeholder="🔍 Cerca una scheda…" aria-label="Cerca una scheda">
-    <div id="chips" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+    <input class="search" id="q" type="search" placeholder="🔍 Cerca…" aria-label="Cerca un argomento o un file">
+    <div class="chips" id="chips"></div>
   </div>
   <main id="list"><p class="empty">Carico le schede…</p></main>
-  <footer>Schede preparate con il Laboratorio Schede · funzionano su computer, iPad e telefono</footer>
+  <footer><span>Schede preparate con il Laboratorio Schede · funzionano su computer, iPad e telefono</span><button class="linkbtn" id="t-open">🔒 Area docente</button></footer>
 </div>
+
 <script>
-const THEMES = [[/scien|biolog|natur|corpo|chimic|fisic/i,'#C62F3A','🔬'],[/geograf/i,'#1F8A4C','🌍'],[/stori/i,'#B86E00','🏛️'],[/matem|geometr|aritm/i,'#6A4BC4','📐'],[/italian|tedesc|frances|ingles|lingu|letter/i,'#2457A6','💬'],[/music|arte|disegno/i,'#B5408A','🎨']];
+/* ================= impostazioni ================= */
+const OWNER = 'LK-66', REPO = 'Laboratorio-schede-didattiche', BRANCH = 'main', LIST = 'contenuti.json';
+const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+const MAXB = 25 * 1024 * 1024;
+const THEMES = [[/scien|biolog|natur|corpo|chimic|fisic/i,'#C62F3A','🔬'],[/geograf/i,'#1F8A4C','🌍'],[/stori/i,'#B86E00','🏛️'],[/matem|geometr|aritm/i,'#6A4BC4','📐'],[/italian/i,'#2457A6','📖'],[/tedesc/i,'#2457A6','🇩🇪'],[/frances/i,'#2457A6','🇫🇷'],[/ingles/i,'#2457A6','🇬🇧'],[/lingu|letter/i,'#2457A6','💬'],[/music/i,'#B5408A','🎵'],[/arte|disegno/i,'#B5408A','🎨']];
 const theme = s => { const t = THEMES.find(x => x[0].test(s || '')); return t ? { c: t[1], e: t[2] } : { c: '#1D7F86', e: '📘' }; };
+const $ = s => document.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let ALL = [], subj = '';
-function render(){
-  const q = document.getElementById('q').value.trim().toLowerCase();
-  const subjects = [...new Set(ALL.map(d => d.subject))];
-  document.getElementById('chips').innerHTML = subjects.length > 1 ? ['', ...subjects].map(s => `<button class="chip" data-s="${esc(s)}" aria-pressed="${subj === s}">${s ? theme(s).e + ' ' + esc(s) : 'Tutte'}</button>`).join('') : '';
-  const list = ALL.filter(d => (!subj || d.subject === subj) && (!q || (d.title + ' ' + d.subject + ' ' + d.intro).toLowerCase().includes(q)));
-  if (!list.length) { document.getElementById('list').innerHTML = '<p class="empty">Nessuna scheda trovata.</p>'; return; }
-  document.getElementById('list').innerHTML = subjects.filter(s => list.some(d => d.subject === s)).map(s => {
-    const t = theme(s), its = list.filter(d => d.subject === s);
-    return `<h2 class="subj"><span aria-hidden="true">${t.e}</span>${esc(s)}<span class="n">${its.length}</span></h2><div class="grid">${its.map(d => {
-      const x = d.extra || {}, bd = [x.diagrams ? '🔬 disegni' : '', x.maps ? '🧠 mappa' : '', x.quizzes ? '🧩 quiz interattivo' : ''].filter(Boolean);
-      return `<a class="card" href="${esc(d.file)}" style="--k:${t.c}"><div class="top"><span class="em" aria-hidden="true">${esc(d.emoji || t.e)}</span><div>${d.level ? `<div class="lv">${esc(d.level)}</div>` : ''}<b>${esc(d.title)}</b></div></div>${d.intro ? `<p>${esc(d.intro)}</p>` : ''}${bd.length ? `<div class="bd">${bd.map(b => `<span>${b}</span>`).join('')}</div>` : ''}</a>`;
-    }).join('')}</div>`;
-  }).join('');
+const slug = s => String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'file';
+const fmtDate = d => { try { return new Date(d).toLocaleDateString('it-CH', { day: 'numeric', month: 'short' }); } catch(_) { return ''; } };
+const fmtSize = b => b > 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+const toast = t => { const el = document.createElement('div'); el.className = 'toast'; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 3200); };
+const ICON = { dash: '🧩', html: '🌐', image: '🖼️', pdf: '📄' };
+
+let ITEMS = [], SHA = null, subj = '', TOKEN = '';
+try { TOKEN = localStorage.getItem('schede-token') || ''; } catch(_) {}
+
+/* ================= vista allievo ================= */
+function groups(list){
+  const by = {};
+  list.forEach(it => { ((by[it.subject] = by[it.subject] || {})[it.topic] = by[it.subject][it.topic] || []).push(it); });
+  return by;
 }
-document.getElementById('q').addEventListener('input', render);
-document.getElementById('chips').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { subj = b.dataset.s; render(); } });
-fetch('dashboards.json', { cache: 'no-cache' }).then(r => r.json()).then(d => { ALL = d; render(); })
-  .catch(() => { document.getElementById('list').innerHTML = '<p class="empty">Non riesco a caricare l’elenco delle schede. Riprova più tardi.</p>'; });
+function render(){
+  const teach = !$('#t-work').hidden;
+  document.body.classList.toggle('teach', teach);
+  const q = $('#q').value.trim().toLowerCase();
+  const subjects = [...new Set(ITEMS.map(d => d.subject))].sort((a, b) => a.localeCompare(b, 'it'));
+  if (subj && !subjects.includes(subj)) subj = '';
+  $('#chips').innerHTML = subjects.length > 1 ? ['', ...subjects].map(s => `<button class="chip" data-s="${esc(s)}" aria-pressed="${subj === s}">${s ? theme(s).e + ' ' + esc(s) : 'Tutte'}</button>`).join('') : '';
+  const list = ITEMS.filter(d => (!subj || d.subject === subj) && (!q || (d.title + ' ' + d.subject + ' ' + d.topic).toLowerCase().includes(q)));
+  if (!list.length) { $('#list').innerHTML = `<p class="empty">${ITEMS.length ? 'Nessun risultato.' : 'Non ci sono ancora materiali.'}</p>`; fillSelects(); return; }
+  const by = groups(list);
+  $('#list').innerHTML = subjects.filter(s => by[s]).map(s => {
+    const t = theme(s);
+    const topics = Object.keys(by[s]).map(k => ({ k, its: by[s][k], last: Math.max(...by[s][k].map(x => +new Date(x.added || 0))) })).sort((a, b) => b.last - a.last);
+    return `<h2 class="subj"><span aria-hidden="true">${t.e}</span>${esc(s)}<span class="n">${topics.length} ${topics.length === 1 ? 'argomento' : 'argomenti'}</span></h2>
+      <div class="topics">${topics.map(tp => topicHTML(tp, t)).join('')}</div>`;
+  }).join('');
+  fillSelects();
+}
+function edBtns(it){ return `<span class="ed"><button data-ren="${it.id}" title="Rinomina" aria-label="Rinomina">✎</button><button data-mov="${it.id}" title="Sposta" aria-label="Sposta">⇄</button><button class="del" data-del="${it.id}" title="Togli" aria-label="Togli">🗑</button></span>`; }
+function topicHTML(tp, t){
+  const dashes = tp.its.filter(x => x.kind === 'dash' || x.kind === 'html');
+  const files = tp.its.filter(x => x.kind === 'image' || x.kind === 'pdf');
+  return `<article class="topic" style="--k:${t.c}"><h3>${esc(tp.k)}<span class="when">${tp.last ? fmtDate(tp.last) : ''}</span></h3>
+    ${dashes.map(d => `<div style="display:flex;gap:6px;align-items:center"><a class="dash" style="flex:1" href="${esc(d.file)}"><span class="em" aria-hidden="true">${esc(d.emoji || (d.kind === 'dash' ? t.e : '🌐'))}</span><span>${esc(d.title)}<small>${d.kind === 'dash' ? 'Scheda interattiva' : 'Pagina interattiva'}</small></span></a>${edBtns(d)}</div>`).join('')}
+    ${files.length ? `<div class="files">${files.map(f => `<div class="file"><button class="th" data-view="${f.id}" aria-label="Apri ${esc(f.title)}">${f.kind === 'image' ? `<img src="${esc(f.file)}" alt="" loading="lazy">` : `<span class="ic" aria-hidden="true">📄</span>`}</button>
+      <span class="nm" title="${esc(f.title)}">${esc(f.title)}</span><span class="act"><a href="${esc(f.file)}" download="${esc(dlName(f))}">⬇ Scarica</a>${edBtns(f)}</span></div>`).join('')}</div>` : ''}
+  </article>`;
+}
+function dlName(f){ const ext = (f.file.split('.').pop() || '').toLowerCase(); return slug(f.title) + '.' + ext; }
+function view(it){
+  if (it.kind === 'pdf') { window.open(it.file, '_blank', 'noopener'); return; }
+  const lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', it.title);
+  lb.innerHTML = `<img src="${esc(it.file)}" alt="${esc(it.title)}"><div class="cap">${esc(it.title)}</div><div class="bar"><a href="${esc(it.file)}" download="${esc(dlName(it))}">⬇ Scarica</a><a href="${esc(it.file)}" target="_blank" rel="noopener">Apri a schermo intero</a><button>Chiudi</button></div>`;
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') lb.remove(); });
+  document.addEventListener('keydown', function k(e){ if (e.key === 'Escape') { lb.remove(); document.removeEventListener('keydown', k); } });
+  document.body.appendChild(lb);
+}
+
+/* ================= GitHub ================= */
+const b64enc = bytes => { let s = ''; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000)); return btoa(s); };
+const b64dec = b64 => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, '')), c => c.charCodeAt(0)));
+async function gh(method, path, body){
+  const r = await fetch(API + path.split('/').map(encodeURIComponent).join('/') + (method === 'GET' ? `?ref=${BRANCH}&t=${Date.now()}` : ''), {
+    method, cache: 'no-store',
+    headers: { Authorization: 'Bearer ' + TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28' },
+    body: body ? JSON.stringify(Object.assign({ branch: BRANCH }, body)) : undefined
+  });
+  if (r.status === 404 && method === 'GET') return null;
+  if (!r.ok) { let m = ''; try { m = (await r.json()).message || ''; } catch(_) {} const e = new Error(m || 'HTTP ' + r.status); e.status = r.status; throw e; }
+  return r.status === 204 ? {} : r.json();
+}
+function ghErr(e){
+  if (e.status === 401) return 'La chiave non è valida o è scaduta: creane una nuova.';
+  if (e.status === 403 || e.status === 404) return 'La chiave non ha il permesso di scrivere in questo repository (serve «Contents: Read and write» su Laboratorio-schede-didattiche).';
+  if (e.status === 409 || e.status === 422) return 'Il file è stato cambiato nel frattempo: riprova.';
+  if (/Failed to fetch|NetworkError/i.test(e.message)) return 'Connessione non riuscita: controlla internet e riprova.';
+  return 'Errore di GitHub: ' + e.message;
+}
+async function loadList(fromApi){
+  if (fromApi && TOKEN) {
+    const r = await gh('GET', LIST);
+    SHA = r ? r.sha : null; ITEMS = r ? JSON.parse(b64dec(r.content)) : [];
+  } else {
+    const r = await fetch(LIST + '?t=' + Date.now(), { cache: 'no-store' });
+    ITEMS = r.ok ? await r.json() : [];
+  }
+  render();
+}
+async function saveList(msg){
+  const content = b64enc(new TextEncoder().encode(JSON.stringify(ITEMS, null, 1)));
+  const r = await gh('PUT', LIST, { message: msg, content, sha: SHA || undefined });
+  SHA = r.content.sha;
+}
+/* cambia l'elenco partendo sempre dalla versione più recente su GitHub */
+async function changeList(fn, msg){
+  await loadList(true);
+  fn();
+  await saveList(msg);
+  render();
+}
+
+/* ================= area docente ================= */
+function openTeach(){ $('#teach').hidden = false; $('#t-forget').hidden = !TOKEN; $('#t-login').hidden = !!TOKEN; $('#t-work').hidden = !TOKEN; if (TOKEN) loadList(true).catch(e => { $('#t-msg').textContent = ghErr(e); $('#t-msg').className = 'msg ko'; }); render(); $('#teach').scrollIntoView({ behavior: 'smooth' }); }
+$('#t-open').onclick = openTeach;
+$('#t-out').onclick = () => { $('#teach').hidden = true; $('#t-work').hidden = true; render(); };
+$('#t-save').onclick = async () => {
+  const t = $('#t-token').value.trim(); if (!t) return;
+  TOKEN = t; $('#t-lmsg').textContent = 'Controllo la chiave…'; $('#t-lmsg').className = 'msg';
+  try {
+    const r = await fetch(`https://api.github.com/repos/${OWNER}/${REPO}`, { headers: { Authorization: 'Bearer ' + t, Accept: 'application/vnd.github+json' } });
+    if (r.status === 401) throw Object.assign(new Error('401'), { status: 401 });
+    const j = await r.json();
+    if (!r.ok || (j.permissions && !j.permissions.push)) throw Object.assign(new Error('403'), { status: 403 });
+    try { localStorage.setItem('schede-token', t); } catch(_) {}
+    $('#t-token').value = ''; $('#t-lmsg').textContent = ''; $('#t-login').hidden = true; $('#t-work').hidden = false; $('#t-forget').hidden = false;
+    await loadList(true); toast('Area docente aperta');
+  } catch(e){ TOKEN = ''; $('#t-lmsg').textContent = ghErr(e); $('#t-lmsg').className = 'msg ko'; }
+};
+$('#t-token').addEventListener('keydown', e => { if (e.key === 'Enter') $('#t-save').click(); });
+$('#t-forget').onclick = () => { try { localStorage.removeItem('schede-token'); } catch(_) {} TOKEN = ''; $('#t-work').hidden = true; $('#t-login').hidden = false; $('#t-forget').hidden = true; render(); toast('Chiave cancellata da questo browser'); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.querySelector('.dlg')) document.querySelector('.dlg').remove(); });
+
+/* materie e argomenti */
+const NEW = '__nuovo__';
+function fillSelects(){
+  const ss = $('#t-subj'), st = $('#t-topic'); if (!ss) return;
+  const curS = ss.value, curT = st.value;
+  const subjects = [...new Set(ITEMS.map(d => d.subject))].sort((a, b) => a.localeCompare(b, 'it'));
+  ss.innerHTML = subjects.map(s => `<option>${esc(s)}</option>`).join('') + `<option value="${NEW}">＋ Nuova materia…</option>`;
+  ss.value = subjects.includes(curS) ? curS : (curS === NEW || !subjects.length ? NEW : subjects[0]);
+  const topics = [...new Set(ITEMS.filter(d => d.subject === ss.value).map(d => d.topic))].sort((a, b) => a.localeCompare(b, 'it'));
+  st.innerHTML = topics.map(s => `<option>${esc(s)}</option>`).join('') + `<option value="${NEW}">＋ Nuovo argomento…</option>`;
+  st.value = topics.includes(curT) ? curT : (curT === NEW || !topics.length ? NEW : topics[0]);
+  $('#t-subj-new-w').hidden = ss.value !== NEW; $('#t-topic-new-w').hidden = st.value !== NEW;
+}
+$('#t-subj').onchange = () => { $('#t-topic').value = ''; fillSelects(); };
+$('#t-topic').onchange = fillSelects;
+const pickSubj = () => $('#t-subj').value === NEW ? $('#t-subj-new').value.trim() : $('#t-subj').value;
+const pickTopic = () => $('#t-topic').value === NEW ? $('#t-topic-new').value.trim() : $('#t-topic').value;
+
+/* coda dei file da caricare */
+let QUEUE = [];
+const kindOf = f => /\.html?$/i.test(f.name) || f.type === 'text/html' ? 'html' : /\.pdf$/i.test(f.name) || f.type === 'application/pdf' ? 'pdf' : /\.(png|jpe?g)$/i.test(f.name) || /^image\/(png|jpeg)$/.test(f.type) ? 'image' : '';
+function addFiles(files){
+  for (const f of files) {
+    const k = kindOf(f);
+    QUEUE.push({ f, kind: k, title: f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim(), st: k ? '' : 'formato non supportato', bad: !k });
+  }
+  paintQueue();
+}
+function paintQueue(){
+  $('#t-queue').innerHTML = QUEUE.map((q, i) => `<div class="q"><span aria-hidden="true">${ICON[q.kind] || '⚠️'}</span>${q.bad || q.done ? `<span class="nm">${esc(q.title)}</span>` : `<input data-qt="${i}" value="${esc(q.title)}" aria-label="Titolo">`}<span class="st ${q.done ? 'ok' : q.bad ? 'ko' : ''}">${esc(q.st || fmtSize(q.f.size))}</span>${q.done || q.busy ? '' : `<button class="btn" data-qx="${i}" aria-label="Togli dalla coda">✕</button>`}</div>`).join('');
+  $('#t-go').disabled = !QUEUE.some(q => !q.bad && !q.done);
+}
+$('#t-queue').addEventListener('input', e => { const i = e.target.dataset.qt; if (i !== undefined) QUEUE[+i].title = e.target.value; });
+$('#t-queue').addEventListener('click', e => { const b = e.target.closest('[data-qx]'); if (b) { QUEUE.splice(+b.dataset.qx, 1); paintQueue(); } });
+$('#t-file').onchange = e => { addFiles([...e.target.files]); e.target.value = ''; };
+const drop = $('#t-drop');
+['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
+drop.addEventListener('drop', e => addFiles([...e.dataTransfer.files]));
+document.addEventListener('paste', e => { if ($('#t-work').hidden) return; const fs = [...(e.clipboardData && e.clipboardData.files || [])]; if (fs.length) { e.preventDefault(); addFiles(fs.map((f, i) => new File([f], `immagine incollata ${new Date().toLocaleTimeString('it-CH').replace(/:/g, '.')}${i ? ' ' + (i + 1) : ''}.png`, { type: f.type }))); } });
+
+/* foto grandi: le riduco (max 2400 px) prima di caricarle */
+async function shrinkImage(f){
+  if (f.size < 1.5 * 1048576) return { bytes: new Uint8Array(await f.arrayBuffer()), ext: /png$/i.test(f.name) || f.type === 'image/png' ? 'png' : 'jpg' };
+  const url = URL.createObjectURL(f);
+  try {
+    const img = await new Promise((ok, ko) => { const i = new Image(); i.onload = () => ok(i); i.onerror = ko; i.src = url; });
+    const s = Math.min(1, 2400 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * s); c.height = Math.round(img.naturalHeight * s);
+    const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(img, 0, 0, c.width, c.height);
+    const blob = await new Promise(ok => c.toBlob(ok, 'image/jpeg', .86));
+    return { bytes: new Uint8Array(await blob.arrayBuffer()), ext: 'jpg' };
+  } finally { URL.revokeObjectURL(url); }
+}
+/* dash del Laboratorio: titolo, simbolo e link «Tutte le schede» */
+const MARK = "DashRender.mount(document.getElementById('app'), ";
+function prepHtml(text, q){
+  let info = { kind: 'html', title: q.title, emoji: '' };
+  const i = text.indexOf(MARK);
+  if (i >= 0) {
+    try {
+      const s = text.slice(i + MARK.length); let depth = 0, inS = false, esc2 = false, end = -1;
+      for (let k = 0; k < s.length; k++) { const ch = s[k]; if (inS) { if (esc2) esc2 = false; else if (ch === '\\') esc2 = true; else if (ch === '"') inS = false; continue; } if (ch === '"') inS = true; else if (ch === '{') depth++; else if (ch === '}') { depth--; if (!depth) { end = k + 1; break; } } }
+      const d = JSON.parse(s.slice(0, end));
+      info = { kind: 'dash', title: (q.auto && d.title) || q.title, emoji: d.emoji || '' };
+    } catch(_) { info.kind = 'dash'; }
+  } else { const m = /<title>([^<]{2,120})<\/title>/i.exec(text); if (m && q.auto) info.title = m[1].trim(); }
+  if (!/Tutte le schede/.test(text)) text = text.replace(/<body([^>]*)>/i, `<body$1><a href="../" style="display:inline-block;margin:10px 12px 0;font:700 15px Nunito,system-ui,sans-serif;color:#2457A6;text-decoration:none">← Tutte le schede</a>`);
+  return { text, info };
+}
+$('#t-go').onclick = async () => {
+  const S = pickSubj(), T = pickTopic(), msg = $('#t-msg');
+  if (!S || !T) { msg.textContent = 'Scegli o scrivi la materia e l’argomento.'; msg.className = 'msg ko'; return; }
+  $('#t-go').disabled = true; msg.textContent = ''; msg.className = 'msg';
+  const added = [];
+  for (const q of QUEUE) {
+    if (q.bad || q.done) continue;
+    q.busy = true; q.st = 'carico…'; paintQueue();
+    try {
+      if (q.f.size > MAXB) throw Object.assign(new Error('file troppo grande (max 25 MB)'), { local: true });
+      let bytes, ext, info = { kind: q.kind, title: q.title.trim() || q.f.name, emoji: '' };
+      if (q.kind === 'image') ({ bytes, ext } = await shrinkImage(q.f));
+      else if (q.kind === 'pdf') { bytes = new Uint8Array(await q.f.arrayBuffer()); ext = 'pdf'; }
+      else { const p = prepHtml(await q.f.text(), { title: info.title, auto: q.title === q.f.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim() }); info = p.info; bytes = new TextEncoder().encode(p.text); ext = 'html'; }
+      const base = info.kind === 'dash' || info.kind === 'html' ? slug(info.title) : slug(T) + '-' + slug(info.title);
+      const dir = info.kind === 'dash' || info.kind === 'html' ? slug(S) : slug(S) + '/materiali';
+      let path = `${dir}/${base}.${ext}`;
+      const old = ITEMS.find(x => x.file === path);
+      const exists = await gh('GET', path);
+      if (exists && !(old && old.subject === S && old.topic === T)) path = `${dir}/${base}-${Date.now().toString(36).slice(-4)}.${ext}`;
+      const sha = exists && path.endsWith(base + '.' + ext) ? exists.sha : undefined;
+      await gh('PUT', path, { message: `Aggiunge ${info.title} (${S} › ${T})`, content: b64enc(bytes), sha });
+      added.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), subject: S, topic: T, kind: info.kind, file: path, title: info.title, emoji: info.emoji, size: bytes.length, added: new Date().toISOString() });
+      q.done = true; q.busy = false; q.st = sha ? '✓ aggiornato' : '✓ caricato';
+    } catch(e){ q.busy = false; q.st = e.local ? e.message : ghErr(e); q.bad = !!e.local; }
+    paintQueue();
+  }
+  if (added.length) {
+    try {
+      await changeList(() => { added.forEach(a => { ITEMS = ITEMS.filter(x => x.file !== a.file); ITEMS.push(a); }); }, `Elenco: ${added.length} file in ${S} › ${T}`);
+      msg.textContent = `✓ ${added.length} ${added.length === 1 ? 'file caricato' : 'file caricati'} in ${S} › ${T}. Gli allievi lo vedono entro 1–2 minuti.`; msg.className = 'msg ok';
+      QUEUE = QUEUE.filter(q => !q.done); paintQueue();
+      $('#t-subj-new').value = ''; $('#t-topic-new').value = ''; subj = S;
+      fillSelects(); $('#t-subj').value = S; fillSelects(); $('#t-topic').value = T; fillSelects();
+    } catch(e){ msg.textContent = 'I file sono su GitHub ma l’elenco non si è aggiornato: ' + ghErr(e); msg.className = 'msg ko'; }
+  }
+  $('#t-go').disabled = !QUEUE.some(q => !q.bad && !q.done);
+};
+
+/* rinomina, sposta, togli */
+function dialog(title, inner, onOk, okLabel){
+  const d = document.createElement('div'); d.className = 'dlg';
+  d.innerHTML = `<div class="box" role="dialog" aria-label="${esc(title)}"><h3>${esc(title)}</h3>${inner}<p class="msg" id="dlg-msg"></p><div class="row"><button class="btn pri" id="dlg-ok">${okLabel || 'Salva'}</button><button class="btn" id="dlg-no">Annulla</button></div></div>`;
+  document.body.appendChild(d);
+  d.querySelector('#dlg-no').onclick = () => d.remove();
+  d.addEventListener('click', e => { if (e.target === d) d.remove(); });
+  d.querySelector('#dlg-ok').onclick = async () => {
+    const b = d.querySelector('#dlg-ok'); b.disabled = true; d.querySelector('#dlg-msg').textContent = 'Salvo su GitHub…';
+    try { await onOk(d); d.remove(); } catch(e){ d.querySelector('#dlg-msg').textContent = ghErr(e); d.querySelector('#dlg-msg').className = 'msg ko'; b.disabled = false; }
+  };
+  const f = d.querySelector('input,select'); if (f) f.focus();
+  return d;
+}
+$('#list').addEventListener('click', e => {
+  const v = e.target.closest('[data-view]'); if (v) { const it = ITEMS.find(x => x.id === v.dataset.view); if (it) view(it); return; }
+  const r = e.target.closest('[data-ren]'), m = e.target.closest('[data-mov]'), x = e.target.closest('[data-del]');
+  if (r) { const it = ITEMS.find(z => z.id === r.dataset.ren);
+    dialog('Rinomina', `<div class="fld"><label for="dlg-t">Titolo</label><input id="dlg-t" value="${esc(it.title)}"></div>`, async d => { const t = d.querySelector('#dlg-t').value.trim(); if (!t) return; await changeList(() => { const z = ITEMS.find(y => y.id === it.id); if (z) z.title = t; }, `Rinomina ${it.title} → ${t}`); toast('Rinominato'); }); }
+  if (m) { const it = ITEMS.find(z => z.id === m.dataset.mov);
+    const subs = [...new Set(ITEMS.map(z => z.subject))], tops = [...new Set(ITEMS.map(z => z.topic))];
+    dialog('Sposta', `<div class="fld"><label for="dlg-s">Materia</label><input id="dlg-s" list="dl-s" value="${esc(it.subject)}"><datalist id="dl-s">${subs.map(s => `<option value="${esc(s)}">`).join('')}</datalist></div>
+      <div class="fld"><label for="dlg-a">Argomento</label><input id="dlg-a" list="dl-a" value="${esc(it.topic)}"><datalist id="dl-a">${tops.map(s => `<option value="${esc(s)}">`).join('')}</datalist></div><p class="note">Puoi scegliere dall'elenco o scrivere un nome nuovo.</p>`,
+      async d => { const s = d.querySelector('#dlg-s').value.trim(), a = d.querySelector('#dlg-a').value.trim(); if (!s || !a) return; await changeList(() => { const z = ITEMS.find(y => y.id === it.id); if (z) { z.subject = s; z.topic = a; } }, `Sposta ${it.title} in ${s} › ${a}`); toast('Spostato'); }); }
+  if (x) { const it = ITEMS.find(z => z.id === x.dataset.del);
+    dialog('Togliere questo file?', `<p style="margin:0">«${esc(it.title)}» sparirà dal sito per tutti. (Su GitHub resta nella cronologia, quindi si può recuperare.)</p>`, async () => {
+      const f = await gh('GET', it.file); if (f) await gh('DELETE', it.file, { message: `Toglie ${it.title}`, sha: f.sha });
+      await changeList(() => { ITEMS = ITEMS.filter(y => y.id !== it.id); }, `Elenco: tolto ${it.title}`); toast('Tolto');
+    }, 'Togli'); }
+});
+$('#q').addEventListener('input', render);
+$('#chips').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { subj = b.dataset.s; render(); } });
+
+/* avvio: con ?docente si apre l'area docente */
+loadList(false).catch(() => { $('#list').innerHTML = '<p class="empty">Non riesco a caricare l’elenco. Riprova più tardi.</p>'; });
+if (/[?&]docente\b/.test(location.search) || location.hash === '#docente') openTeach();
 </script>
 </body>
 </html>
