@@ -1,0 +1,1179 @@
+<!doctype html>
+<html data-theme="dark" style="color-scheme: dark;"><head><!-- frame-runtime --><!-- /frame-runtime --><meta charset="utf8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body><a href="../" style="display:inline-block;margin:10px 12px 0;font:700 15px Nunito,system-ui,sans-serif;color:#2457A6;text-decoration:none">← Tutte le schede</a>
+<title>ADOMA3 Étape 2 – Générations</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&amp;family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&amp;family=JetBrains+Mono:wght@400;600&amp;display=swap">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<style>
+/* Layout: in alto le étapes salvate (chip) + "Nuova étape"; sotto, l'étape aperta con le schede Vocaboli, Flashcard, Verbi, Grammatica, Esercizi.
+   Tema chiaro scelto di proposito (preferenza del docente). Colori del genere come supporto mnemonico: maschile blu, femminile rosa, plurale arancio. */
+:root{
+  color-scheme:light;
+  --paper:#F6F7FB; --surface:#FFFFFF; --sunk:#F0F2F8; --ink:#1A2134; --muted:#586079; --line:#E1E5EE; --line-2:#CBD2E0;
+  --acc:#1F48A8; --acc-fg:#FFFFFF; --acc-soft:#E7EDFB;
+  --gold:#B07D00; --gold-soft:#FFF5D8;
+  --m:#1F5FCB; --m-soft:#E7EFFC; --f:#BE2F70; --f-soft:#FBE8F1; --pl:#C26A00; --pl-soft:#FFF1DF; --x:#5B6478; --x-soft:#EEF0F5;
+  --ok:#17784A; --ok-soft:#E3F4EA; --bad:#B42318; --bad-soft:#FDECEA; --warn:#8F5B00; --warn-soft:#FFF2D2;
+  --bk1:#1F48A8; --bk1-soft:#E7EDFB; --bk2:#0F7C5A; --bk2-soft:#E2F4EC; --bk3:#9A4D10; --bk3-soft:#FBEEDF; --bk4:#7A3E9A; --bk4-soft:#F3E9F9;
+  --flag-b:#0055A4; --flag-w:#FFFFFF; --flag-r:#EF4135;
+  --f-display:"Bricolage Grotesque",system-ui,sans-serif;
+  --f-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.45}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+svg.i{width:17px;height:17px;flex:none}
+
+.top{background:var(--surface);border-bottom:1px solid var(--line)}
+.flag{height:5px;background:linear-gradient(90deg,var(--flag-b) 0 33.3%,var(--flag-w) 33.3% 66.6%,var(--flag-r) 66.6%);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.badge{width:44px;height:44px;border-radius:11px;background:var(--acc);color:var(--acc-fg);display:grid;place-items:center;font:800 17px/1 var(--f-display);flex:none}
+.brand{flex:1;min-width:0}
+.brand h1{margin:0;font:800 clamp(20px,2.6vw,25px)/1.1 var(--f-display);text-wrap:balance}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.store{font:600 12px var(--f-mono);color:var(--muted);border:1px solid var(--line);border-radius:99px;padding:3px 10px;background:var(--sunk)}
+.store.ok{color:var(--ok);border-color:var(--ok);background:var(--ok-soft)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:9px 14px;font-weight:700;font-size:14.5px;cursor:pointer;transition:background .15s,border-color .15s}
+.btn:hover{background:var(--sunk);border-color:var(--muted)}
+.btn.primary{background:var(--acc);color:var(--acc-fg);border-color:var(--acc)}
+.btn.primary:hover{filter:brightness(1.1);background:var(--acc)}
+.btn.okb{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.btn.badb{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+.btn.danger{color:var(--bad);border-color:var(--bad)}
+.btn.danger.armed{background:var(--bad);color:var(--surface)}
+.btn.sm{padding:6px 10px;font-size:13px}
+.btn:disabled{opacity:.45;cursor:default}
+
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:18px 48px;display:flex;flex-direction:column;gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.lbl{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.row{display:flex;gap:8px 12px;align-items:center;flex-wrap:wrap}
+.row.split{justify-content:space-between}
+.muted{color:var(--muted)}
+
+/* étapes */
+.etapes{display:flex;gap:8px;flex-wrap:wrap}
+.et{border:1.5px solid var(--line-2);background:var(--surface);border-radius:12px;padding:8px 14px 7px;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left;max-width:100%}
+.et b{font:800 16px var(--f-display);overflow-wrap:anywhere}
+.et small{font:600 11.5px var(--f-mono);color:var(--muted)}
+.et:hover{border-color:var(--acc)}
+.et[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-fg)}
+.et[aria-pressed="true"] small{color:var(--acc-fg);opacity:.85}
+.et.ex{border-style:dashed}
+.books{display:flex;gap:10px;flex-wrap:wrap}
+.book{border:2px solid var(--line-2);background:var(--surface);border-radius:14px;padding:10px 16px 9px 14px;cursor:pointer;display:flex;gap:12px;align-items:center;text-align:left;min-width:0;max-width:100%}
+.book .sp{width:10px;align-self:stretch;border-radius:4px;background:var(--bk,var(--acc));flex:none}
+.book b{display:block;font:800 19px/1.1 var(--f-display);overflow-wrap:anywhere}
+.book small{font:600 12px var(--f-mono);color:var(--muted)}
+.book:hover{border-color:var(--bk,var(--acc))}
+.book[aria-pressed="true"]{border-color:var(--bk,var(--acc));background:var(--bk-soft,var(--acc-soft))}
+.book.none{--bk:var(--muted);--bk-soft:var(--sunk);border-style:dashed}
+.shelf{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.shelf h3{margin:0;font:800 18px var(--f-display);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bkpill{display:inline-block;font:700 12px var(--f-mono);color:var(--surface);background:var(--bk,var(--acc));border-radius:6px;padding:2px 8px}
+.movebox{display:inline-flex;gap:6px;align-items:center;font-size:13.5px;color:var(--muted)}
+.movebox select{border:1px solid var(--line-2);background:var(--surface);border-radius:9px;padding:5px 8px;font-weight:700;color:var(--ink)}
+.et.new{border-style:dashed;color:var(--acc);border-color:var(--acc);flex-direction:row;gap:6px;align-items:center;font-weight:700}
+
+/* creazione */
+.drop{border:2px dashed var(--line-2);border-radius:14px;padding:22px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;background:var(--sunk);cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--acc);background:var(--acc-soft)}
+.drop b{font:800 18px var(--f-display)}
+.files{display:flex;flex-direction:column;gap:6px}
+.file{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:var(--surface)}
+.file span{flex:1;min-width:0;overflow-wrap:anywhere}
+.file small{font:600 12px var(--f-mono);color:var(--muted)}
+.inp{border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:9px 12px;min-width:0}
+.inp.big{font:800 20px var(--f-display);flex:1;min-width:200px}
+.log{display:flex;flex-direction:column;gap:4px;font:13.5px var(--f-mono);background:var(--sunk);border:1px solid var(--line);border-radius:10px;padding:10px 12px;max-height:240px;overflow-y:auto}
+.log .ok{color:var(--ok)} .log .bad{color:var(--bad)} .log .run{color:var(--acc)}
+.progress{height:8px;background:var(--sunk);border-radius:99px;overflow:hidden;border:1px solid var(--line);width:100%}
+.progress i{display:block;height:100%;background:var(--acc);width:0;transition:width .3s}
+.note{background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:8px 12px;font-size:14px}
+.note.bad{background:var(--bad-soft);border-color:var(--bad);color:var(--bad)}
+
+/* testata étape */
+.et-head{display:flex;gap:12px 16px;align-items:flex-start;flex-wrap:wrap}
+.et-head h2{margin:0;font:800 clamp(24px,3.4vw,32px)/1.1 var(--f-display);text-wrap:balance;flex:1;min-width:200px;overflow-wrap:anywhere}
+.chipx{display:inline-flex;gap:5px;align-items:center;font:600 12px var(--f-mono);background:var(--sunk);border:1px solid var(--line);border-radius:99px;padding:3px 9px;color:var(--muted);max-width:100%;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.stat{background:var(--sunk);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat small{display:block;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.stat b{font:800 22px/1.2 var(--f-display);font-variant-numeric:tabular-nums}
+.stat.k b{color:var(--ok)}
+
+/* tabs */
+.tabs{display:flex;gap:2px 6px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tab{border:0;background:none;padding:10px 14px;font:700 15px var(--f-display);color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap;display:inline-flex;gap:7px;align-items:center}
+.tab small{font:600 11.5px var(--f-mono);background:var(--sunk);border-radius:99px;padding:1px 7px}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--acc);border-bottom-color:var(--acc)}
+.tab[aria-selected="true"] small{background:var(--acc-soft)}
+
+.seg{display:inline-grid;grid-auto-flow:column;background:var(--sunk);border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px;max-width:100%;overflow-x:auto}
+.seg button{border:0;background:transparent;border-radius:8px;padding:7px 12px;font-weight:700;font-size:13.5px;cursor:pointer;color:var(--muted);white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1.5px var(--acc) inset}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1.5px solid var(--line-2);background:var(--surface);border-radius:99px;padding:5px 12px;font-weight:700;font-size:13.5px;cursor:pointer}
+.chip small{font:600 11px var(--f-mono);color:var(--muted);margin-left:4px}
+.chip[aria-pressed="true"]{background:var(--acc-soft);border-color:var(--acc);color:var(--acc)}
+.search{position:relative;flex:1;min-width:200px;max-width:320px;margin-left:auto}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--muted)}
+.search input{width:100%;border:1px solid var(--line-2);background:var(--surface);border-radius:10px;padding:9px 12px 9px 36px}
+.chk{display:inline-flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.chk input{width:17px;height:17px;accent-color:var(--acc)}
+.legend{display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+.g{display:inline-block;border-radius:6px;padding:1px 7px;font-weight:700;font-size:12.5px}
+.g-m{color:var(--m);background:var(--m-soft)} .g-f{color:var(--f);background:var(--f-soft)} .g-pl{color:var(--pl);background:var(--pl-soft)} .g-x{color:var(--x);background:var(--x-soft)}
+.c-m{color:var(--m)} .c-f{color:var(--f)} .c-pl{color:var(--pl)}
+
+/* lista vocaboli */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{width:100%;border-collapse:collapse}
+#vocTbl{min-width:660px}
+th{background:var(--sunk);text-align:left;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:10px 12px;border-bottom:1px solid var(--line)}
+td{padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+tr:last-child td{border-bottom:0}
+tr.grp td{background:var(--sunk);font:800 14px var(--f-display);color:var(--acc);padding:7px 12px}
+td.fr{font-weight:700;font-size:16.5px}
+td.fr small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+td.it{font-size:15.5px}
+td.ex{font-size:13.5px;color:var(--muted);max-width:300px}
+td.ex i{color:var(--ink)}
+td.act{white-space:nowrap;width:1%}
+td input{width:100%;border:1px solid var(--line-2);border-radius:7px;padding:5px 8px;background:var(--surface)}
+.hidecol{color:transparent!important;background:repeating-linear-gradient(45deg,var(--sunk) 0 6px,var(--line) 6px 12px);border-radius:6px;cursor:pointer;user-select:none}
+.hidecol *{visibility:hidden}
+.icbtn{border:1px solid var(--line-2);background:var(--surface);border-radius:8px;width:34px;height:32px;cursor:pointer;display:inline-grid;place-items:center;vertical-align:middle}
+.icbtn:hover{border-color:var(--acc)}
+.icbtn.on{background:var(--ok-soft);border-color:var(--ok);color:var(--ok)}
+.icbtn.armed{background:var(--bad);border-color:var(--bad);color:var(--surface)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.empty{padding:22px;color:var(--muted);text-align:center}
+
+/* flashcard */
+.fc-area{display:grid;gap:14px;justify-items:center}
+.fc{width:min(560px,100%);aspect-ratio:7/5;max-width:100%;perspective:1400px;cursor:pointer;border:0;background:none;padding:0}
+.fc-in{position:relative;width:100%;height:100%;transition:transform .5s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;border:2px solid var(--line);background:var(--surface);box-shadow:0 8px 30px rgba(30,40,80,.08);text-align:center}
+.face.back{transform:rotateY(180deg)}
+.face.g-m{border-color:var(--m);background:linear-gradient(180deg,var(--m-soft),var(--surface) 55%)}
+.face.g-f{border-color:var(--f);background:linear-gradient(180deg,var(--f-soft),var(--surface) 55%)}
+.face.g-pl{border-color:var(--pl);background:linear-gradient(180deg,var(--pl-soft),var(--surface) 55%)}
+.fc-word{font:800 clamp(26px,5vw,42px)/1.1 var(--f-display);text-wrap:balance;overflow-wrap:anywhere}
+.fc-sub{font-size:15px;color:var(--muted)}
+.fc-ex{font-size:15px;font-style:italic;color:var(--muted);max-width:44ch}
+.fc-corner{position:absolute;top:12px;left:14px;font:600 12px var(--f-mono);color:var(--muted)}
+.fc-tap{position:absolute;bottom:12px;font-size:12.5px;color:var(--muted)}
+.fc-bar{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.ptext{font:600 13px var(--f-mono);color:var(--muted)}
+
+/* verbi */
+.verbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.verb{border:1px solid var(--line);border-radius:14px;background:var(--surface);display:flex;flex-direction:column;overflow:hidden}
+.verb-h{padding:12px 14px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:flex-start;background:var(--sunk)}
+.verb-h div{flex:1;min-width:0}
+.verb-h b{font:800 21px/1.1 var(--f-display);color:var(--acc)}
+.verb-h p{margin:2px 0 0;color:var(--muted)}
+.verb .tns{display:flex;gap:4px;flex-wrap:wrap;padding:10px 14px 0}
+.verb .tns button{border:1px solid var(--line-2);background:var(--surface);border-radius:99px;padding:3px 10px;font-size:12.5px;font-weight:700;cursor:pointer;color:var(--muted)}
+.verb .tns button[aria-pressed="true"]{background:var(--acc);border-color:var(--acc);color:var(--acc-fg)}
+.conj{list-style:none;margin:0;padding:8px 14px 14px;display:grid;gap:2px}
+.conj li{display:flex;gap:8px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line)}
+.conj li:last-child{border-bottom:0}
+.conj li span{flex:1;font-size:16px}
+.conj li span em{font-style:normal;color:var(--muted)}
+.vnote{padding:0 14px 12px;font-size:13.5px;color:var(--muted)}
+.mini{border:0;background:none;color:var(--muted);cursor:pointer;padding:2px;border-radius:6px;display:inline-grid;place-items:center}
+.mini:hover{color:var(--acc);background:var(--acc-soft)}
+
+/* grammatica */
+.gram{display:flex;flex-direction:column;gap:14px}
+.gcard{border:1px solid var(--line);border-radius:14px;background:var(--surface);padding:18px;display:flex;flex-direction:column;gap:12px}
+.gcard h3{margin:0;font:800 21px/1.15 var(--f-display);color:var(--acc);text-wrap:balance}
+.gcard p{margin:0;max-width:72ch}
+.gcard ul{margin:0;padding-left:1.2rem;display:grid;gap:5px;max-width:72ch}
+.gcard li b,.gcard p b{color:var(--acc)}
+.extbl td{padding:6px 10px}
+.extbl td:first-child{font-weight:700;width:50%}
+
+/* esercizi */
+.ex-card{width:min(640px,100%);margin:0 auto;display:flex;flex-direction:column;gap:14px;align-items:center;text-align:center}
+.ex-prompt{display:flex;flex-direction:column;align-items:center;gap:8px;border:2px solid var(--line);border-radius:20px;padding:22px;width:100%;background:var(--surface)}
+.ex-prompt .fc-word{font-size:clamp(22px,4.3vw,34px)}
+.answer{width:100%;border:2px solid var(--line-2);border-radius:12px;padding:12px 14px;font:400 19px var(--f-mono);text-align:center;background:var(--sunk)}
+.answer:focus{outline:none;border-color:var(--acc);background:var(--surface);box-shadow:0 0 0 3px var(--acc-soft)}
+.answer.ok{border-color:var(--ok);background:var(--ok-soft)} .answer.bad{border-color:var(--bad);background:var(--bad-soft)} .answer.near{border-color:var(--gold);background:var(--warn-soft)}
+.keys{display:flex;gap:5px;justify-content:center;flex-wrap:wrap}
+.key{width:36px;height:34px;border:1px solid var(--line-2);background:var(--surface);border-radius:8px;font:600 16px var(--f-mono);cursor:pointer}
+.key:hover{border-color:var(--acc)}
+.fb{border-radius:10px;padding:10px 14px;font-weight:700;width:100%}
+.fb.ok{background:var(--ok-soft);color:var(--ok)} .fb.bad{background:var(--bad-soft);color:var(--bad)} .fb.mid{background:var(--warn-soft);color:var(--warn)}
+.fb .sol{font-family:var(--f-mono);font-weight:600}
+.fb small{display:block;font-weight:400;color:var(--ink);margin-top:3px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.opt{border:2px solid var(--line-2);background:var(--surface);border-radius:12px;padding:14px 12px;font-size:17px;font-weight:700;cursor:pointer;min-height:58px;overflow-wrap:anywhere}
+.opt:hover:not(:disabled){border-color:var(--acc);background:var(--acc-soft)}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)} .opt.bad{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.opt:disabled{cursor:default}
+.setup{display:flex;gap:10px 16px;flex-wrap:wrap;justify-content:center;align-items:center}
+.setup select{border:1px solid var(--line-2);background:var(--surface);border-radius:9px;padding:7px 10px;max-width:100%}
+.done-card{display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px}
+.done-card .big{font:800 44px var(--f-display);color:var(--acc)}
+.mistakes{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.mistakes span{border:1px solid var(--line-2);border-radius:8px;padding:3px 8px;font-size:14px}
+.tag{font:600 12px var(--f-mono);color:var(--muted)}
+
+/* benvenuto */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.step{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--sunk);display:flex;flex-direction:column;gap:4px}
+.step b{font:800 16px var(--f-display)}
+.step span{font:800 13px var(--f-mono);color:var(--acc)}
+.step p{margin:0;font-size:14.5px;color:var(--muted)}
+
+@media (max-width:720px){
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .steps{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr}
+  .search{max-width:none;margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="top">
+  <div class="flag"></div>
+  <div class="top-in">
+    <div class="badge" aria-hidden="true">FR</div>
+    <div class="brand">
+      <h1>Français · Étapes</h1>
+      <p>Carica i PDF, dai un nome all'étape e impara: vocaboli, verbi, grammatica ed esercizi. Traduzione francese → italiano.</p>
+    </div>
+    <div class="row"><span class="store" id="storeTag">Caricamento…</span><button class="btn sm" id="previewBtn" type="button" hidden="">Vedi come allievo</button></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-label="Libri ed étapes">
+    <div class="row split">
+      <span class="lbl">Libri</span>
+      <div class="row"><span class="tag" id="etCount"></span><button class="btn sm" id="expAll" type="button" hidden="">Esporta tutti i libri in un HTML</button></div>
+    </div>
+    <div class="books" id="books"></div>
+    <div class="shelf">
+      <div class="row split"><h3 id="shelfTitle"></h3><button class="btn sm" id="expBook" type="button" hidden=""></button></div>
+      <div class="etapes" id="etapes"></div>
+    </div>
+  </section>
+
+  <section class="card" id="loadErr" hidden="">
+    <div class="note bad"><b>Le étapes non si sono caricate.</b> <span id="loadErrMsg"></span> Non sono state cancellate: ricarica la pagina, oppure aprila da claude.ai nel browser del computer.</div>
+    <div class="row"><button class="btn primary" id="loadRetry" type="button">Ricarica</button></div>
+  </section>
+
+  <!-- creazione / aggiunta -->
+  <section class="card" id="creator" hidden="">
+    <div class="row split">
+      <h2 style="margin:0;font:800 22px var(--f-display)" id="crTitle">Nuova étape</h2>
+      <button class="btn sm" id="crClose" type="button">Chiudi</button>
+    </div>
+    <div class="row" id="crNameRow">
+      <label class="lbl" for="crName">Nome</label>
+      <input class="inp big" id="crName" placeholder="es. Étape 1" maxlength="60">
+    </div>
+    <div class="row" id="crBookRow">
+      <label class="lbl" for="crBook">Libro</label>
+      <select class="inp" id="crBook" style="font-weight:700"></select>
+      <input class="inp" id="crBookNew" placeholder="Nome del nuovo libro, es. ADOMA3" maxlength="30" hidden="">
+    </div>
+    <div class="drop" id="drop" tabindex="0" role="button" aria-label="Scegli i file PDF">
+      <svg class="i" style="width:30px;height:30px;color:var(--acc)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"></path><path d="m6 10 6-6 6 6"></path><path d="M4 20h16"></path></svg>
+      <b>Trascina qui uno o più PDF</b>
+      <span class="muted">oppure clicca per sceglierli. Vanno bene anche le scansioni del libro o delle schede.</span>
+      <input type="file" id="fileInp" accept="application/pdf,.pdf" multiple="" hidden="">
+    </div>
+    <div class="files" id="fileList"></div>
+    <div class="note" id="crNote" hidden=""></div>
+    <div class="row">
+      <button class="btn primary" id="crGo" type="button" disabled="">Crea l'étape</button>
+      <button class="btn" id="crStop" type="button" hidden="">Ferma</button>
+      <span class="muted" id="crHint">Claude legge ogni pagina e prepara vocaboli, verbi, grammatica ed esercizi.</span>
+    </div>
+    <div id="crRun" hidden="" style="display:flex;flex-direction:column;gap:8px">
+      <div class="progress"><i id="crBar"></i></div>
+      <div class="log" id="crLog" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- étape aperta -->
+  <section class="card" id="view" hidden=""></section>
+
+  <!-- benvenuto -->
+  <section class="card" id="welcome" hidden="">
+    <h2 style="margin:0;font:800 24px var(--f-display)">Come funziona</h2>
+    <div class="steps">
+      <div class="step"><span>1</span><b>Carica i PDF</b><p>Uno o più file: liste di vocaboli, tabelle dei verbi, pagine di grammatica, anche fotografate o scansionate.</p></div>
+      <div class="step"><span>2</span><b>Dai un nome</b><p>Per esempio «Étape 1». L'étape viene salvata e la ritrovi qui in alto.</p></div>
+      <div class="step"><span>3</span><b>Impara ed esercitati</b><p>Lista dei vocaboli, flashcard, coniugazioni, regole spiegate in italiano ed esercizi corretti subito.</p></div>
+    </div>
+    <div class="row"><button class="btn primary" id="wNew" type="button">Crea la prima étape</button><span class="muted">Qui sopra trovi un'étape di esempio da provare.</span></div>
+  </section>
+</main>
+
+<script id="embedData">window.__FR_DATA = [{"book":"ADOMA3","created":1795606303074,"grammar":[{"esempi":[["Ça sert à jouer.","Serve a giocare."],["Ça permet d'écouter des cassettes.","Permette di ascoltare delle cassette."],["C'est en plastique.","È di plastica."],["Il est en forme de brique.","È a forma di mattone."]],"esercizi":[{"alt":[],"domanda":"Ça sert ___ écouter de la musique.","it":"Serve ad ascoltare la musica.","risposta":"à","tipo":"completa"},{"alt":[],"domanda":"Ça permet ___ faire des calculs.","it":"Permette di fare dei calcoli.","risposta":"de","tipo":"completa"},{"alt":[],"domanda":"C'est ___ bois.","it":"È di legno.","risposta":"en","tipo":"completa"},{"alt":[],"domanda":"Il est en forme ___ brique.","it":"È a forma di mattone.","risposta":"de","tipo":"completa"},{"corretta":0,"domanda":"Domanda sul materiale:","it":"Di che materiale è?","opzioni":["C'est en quoi ?","Ça sert à quoi ?","C'est de quelle couleur ?"],"tipo":"scelta"},{"corretta":1,"domanda":"Domanda sulla funzione:","it":"A che cosa serve?","opzioni":["Ça a quelle forme ?","À quoi ça sert ?","C'est en quoi ?"],"tipo":"scelta"},{"corretta":0,"domanda":"Il contrario di «lourd» è:","it":"leggero","opzioni":["léger","moche","utile"],"tipo":"scelta"},{"corretta":0,"domanda":"C'est ___ toutes les couleurs.","it":"È di tutti i colori.","opzioni":["de","en","à"],"tipo":"scelta"},{"alt":["Il est en métal et il marche avec des piles."],"domanda":"È di metallo e funziona a pile.","it":"","risposta":"C'est en métal et ça marche avec des piles.","tipo":"traduci"},{"alt":["Ça sert à quoi ?"],"domanda":"A che cosa serve?","it":"","risposta":"À quoi ça sert ?","tipo":"traduci"}],"id":"a3e2g0","regole":["funzione: \u003cb>À quoi ça sert ?\u003c/b> → Ça sert \u003cb>à\u003c/b> jouer. / Ça permet \u003cb>d'\u003c/b>écouter des cassettes.","materiale: \u003cb>C'est en quoi ?\u003c/b> → C'est \u003cb>en\u003c/b> plastique, \u003cb>en\u003c/b> bois, \u003cb>en\u003c/b> métal, \u003cb>en\u003c/b> tissu.","forma: \u003cb>Ça a quelle forme ?\u003c/b> → C'est rectangulaire. C'est \u003cb>en forme de\u003c/b> brique.","colore: \u003cb>C'est de quelle couleur ?\u003c/b> → C'est \u003cb>de\u003c/b> toutes les couleurs."],"spiegazione":"Per descrivere un oggetto si parla della sua \u003cb>funzione\u003c/b>, del \u003cb>materiale\u003c/b>, della \u003cb>forma\u003c/b> e del \u003cb>colore\u003c/b>.","titolo":"Descrivere un oggetto"},{"esempi":[["À l'époque, on écoutait des cassettes.","All'epoca si ascoltavano le cassette."],["Mes parents avaient un magnétoscope.","I miei genitori avevano un videoregistratore."],["Tout le monde était fan d'Indiana Jones.","Tutti erano fan di Indiana Jones."],["Nous louions des cassettes vidéo.","Noleggiavamo delle videocassette."]],"esercizi":[{"alt":[],"domanda":"Avant, j'___ un baladeur. (avoir)","it":"Prima avevo un walkman.","risposta":"avais","tipo":"completa"},{"alt":[],"domanda":"Mes parents ___ des cassettes. (écouter)","it":"I miei genitori ascoltavano delle cassette.","risposta":"écoutaient","tipo":"completa"},{"alt":[],"domanda":"Tu ___ petit. (être)","it":"Eri piccolo.","risposta":"étais","tipo":"completa"},{"alt":[],"domanda":"Nous ___ du vélo. (faire)","it":"Andavamo in bicicletta.","risposta":"faisions","tipo":"completa"},{"alt":[],"domanda":"Vous ___ un ordinateur ? (avoir)","it":"Avevate un computer?","risposta":"aviez","tipo":"completa"},{"alt":[],"domanda":"On ___ des chansons à la radio. (enregistrer)","it":"Registravamo delle canzoni alla radio.","risposta":"enregistrait","tipo":"completa"},{"corretta":1,"domanda":"Desinenza dell'imparfait con «nous»:","it":"-ions","opzioni":["-ons","-ions","-iez"],"tipo":"scelta"},{"corretta":1,"domanda":"Imparfait di «être», je:","it":"ero","opzioni":["j'avais","j'étais","je suis"],"tipo":"scelta"},{"alt":["Quand j'étais petite, je jouais avec le yo-yo."],"domanda":"Quando ero piccola, giocavo con lo yo-yo.","it":"","risposta":"Quand j'étais petite, je jouais au yo-yo.","tipo":"traduci"},{"alt":["On avait une console."],"domanda":"Avevamo una console.","it":"","risposta":"Nous avions une console.","tipo":"traduci"}],"id":"a3e2g1","regole":["formazione: radice della 1a persona plurale del presente + \u003cb>-ais, -ais, -ait, -ions, -iez, -aient\u003c/b>","nous \u003cb>av\u003c/b>ons → j'\u003cb>av\u003c/b>ais; nous \u003cb>fais\u003c/b>ons → je \u003cb>fais\u003c/b>ais; nous \u003cb>écout\u003c/b>ons → j'\u003cb>écout\u003c/b>ais","eccezione: être → \u003cb>ét\u003c/b>-: j'étais, tu étais, il était...","Quando ero piccolo... = \u003cb>Quand j'étais petit(e)...\u003c/b>"],"spiegazione":"L'\u003cb>imparfait\u003c/b> serve per le \u003cb>abitudini\u003c/b> passate e per le \u003cb>descrizioni\u003c/b> al passato.","titolo":"L'imperfetto (imparfait)"},{"esempi":[["Chaque ado choisissait son film préféré.","Ogni ragazzo sceglieva il suo film preferito."],["Plusieurs ados avaient un magnétoscope.","Diversi ragazzi avevano un videoregistratore."],["Quelques copains avaient un ordinateur.","Alcuni amici avevano un computer."],["On était tous fans d'Indiana Jones.","Eravamo tutti fan di Indiana Jones."]],"esercizi":[{"alt":[],"domanda":"___ ado avait un baladeur. (ogni)","it":"Ogni ragazzo aveva un walkman.","risposta":"Chaque","tipo":"completa"},{"alt":[],"domanda":"___ mes copines écoutaient cette chanson. (tutte)","it":"Tutte le mie amiche ascoltavano questa canzone.","risposta":"Toutes","tipo":"completa"},{"alt":["Chacune"],"domanda":"___ choisissait sa chanson. (ognuno)","it":"Ognuno sceglieva la sua canzone.","risposta":"Chacun","tipo":"completa"},{"alt":[],"domanda":"___ copains avaient un ordinateur. (alcuni)","it":"Alcuni amici avevano un computer.","risposta":"Quelques","tipo":"completa"},{"corretta":1,"domanda":"___ la famille était fan.","it":"Tutta la famiglia era fan.","opzioni":["Tout","Toute","Tous"],"tipo":"scelta"},{"corretta":1,"domanda":"«Plusieurs» significa:","it":"più di due","opzioni":["uno solo","più di due","nessuno"],"tipo":"scelta"},{"corretta":0,"domanda":"On était ___ fans. (pronome, maschile)","it":"Eravamo tutti fan.","opzioni":["tous","tout","chaque"],"tipo":"scelta"},{"corretta":1,"domanda":"Pronome di «quelques copines»:","it":"alcune","opzioni":["quelques-uns","quelques-unes","chacune"],"tipo":"scelta"},{"alt":[],"domanda":"Tutti conoscevano questa canzone.","it":"","risposta":"Tout le monde connaissait cette chanson.","tipo":"traduci"},{"alt":[],"domanda":"Ognuno sceglieva il suo film.","it":"","risposta":"Chacun choisissait son film.","tipo":"traduci"}],"id":"a3e2g2","regole":["aggettivo: \u003cb>tout le monde / toute la famille\u003c/b> était fan. \u003cb>Tous\u003c/b> mes copains / \u003cb>Toutes\u003c/b> les filles écoutaient Michael Jackson.","\u003cb>chaque\u003c/b> ado choisissait (= ogni); \u003cb>plusieurs\u003c/b> ados (= più di due); \u003cb>quelques\u003c/b> copains (= un piccolo numero)","pronome: On était \u003cb>tous / toutes\u003c/b> fans. On savait \u003cb>tout\u003c/b>. \u003cb>Chacun / Chacune\u003c/b> choisissait. \u003cb>Plusieurs d'entre nous\u003c/b>. \u003cb>Quelques-uns / Quelques-unes\u003c/b>.","pronuncia: \u003cb>tous\u003c/b> pronome → la s si pronuncia; \u003cb>tous\u003c/b> aggettivo → la s è muta"],"spiegazione":"Gli indefiniti indicano una quantità non precisa di persone o cose. Possono essere \u003cb>aggettivi\u003c/b> (+ nome) o \u003cb>pronomi\u003c/b>.","titolo":"Aggettivi e pronomi indefiniti"},{"esempi":[["On n'écrit plus de lettres.","Non si scrivono più lettere."],["On ne se perd jamais avec un GPS.","Non ci si perde mai con un GPS."],["Personne ne pouvait imaginer ça en 1990.","Nessuno poteva immaginarlo nel 1990."],["Cet objet ne sert à rien aujourd'hui.","Questo oggetto non serve a niente oggi."]],"esercizi":[{"alt":[],"domanda":"On n'utilise ___ de cabines téléphoniques. (più)","it":"Non si usano più le cabine telefoniche.","risposta":"plus","tipo":"completa"},{"alt":[],"domanda":"Je ne me perds ___ . (mai)","it":"Non mi perdo mai.","risposta":"jamais","tipo":"completa"},{"alt":[],"domanda":"Ça ne sert à ___ . (niente)","it":"Non serve a niente.","risposta":"rien","tipo":"completa"},{"alt":[],"domanda":"___ ne pouvait imaginer ça. (nessuno)","it":"Nessuno poteva immaginarlo.","risposta":"Personne","tipo":"completa"},{"alt":[],"domanda":"On n'écrit plus ___ lettres.","it":"Non si scrivono più lettere.","risposta":"de","tipo":"completa"},{"corretta":0,"domanda":"Il contrario di «On fait encore» è:","it":"Non si fa più","opzioni":["On ne fait plus","On ne fait rien","On ne fait jamais"],"tipo":"scelta"},{"corretta":1,"domanda":"On n'a plus ___ magnétoscope.","it":"Non abbiamo più il videoregistratore.","opzioni":["un","de","le"],"tipo":"scelta"},{"corretta":1,"domanda":"«Ne... jamais» significa:","it":"mai","opzioni":["non più","non mai","niente"],"tipo":"scelta"},{"alt":[],"domanda":"Non ascolto più le cassette.","it":"","risposta":"Je n'écoute plus de cassettes.","tipo":"traduci"},{"alt":["On n'utilise jamais l'encyclopédie."],"domanda":"Non usiamo mai l'enciclopedia.","it":"","risposta":"Nous n'utilisons jamais l'encyclopédie.","tipo":"traduci"}],"id":"a3e2g3","regole":["\u003cb>ne... plus\u003c/b>: Il y a des choses qu'on \u003cb>ne\u003c/b> fait \u003cb>plus\u003c/b>. ≠ qu'on fait \u003cb>encore\u003c/b>.","\u003cb>ne... jamais\u003c/b>: des choses qu'on \u003cb>ne\u003c/b> faisait \u003cb>jamais\u003c/b> avant.","\u003cb>personne ne\u003c/b>: des choses que \u003cb>personne ne\u003c/b> pouvait imaginer.","\u003cb>ne... rien\u003c/b>: des objets qui \u003cb>ne\u003c/b> servent à \u003cb>rien\u003c/b>.","dopo la negazione \u003cb>un, une, du, de la, des\u003c/b> → \u003cb>de\u003c/b>: On \u003cb>n'\u003c/b>utilise \u003cb>plus de\u003c/b> cabines téléphoniques."],"spiegazione":"Oltre a \u003cb>ne... pas\u003c/b> ci sono altre negazioni. \u003cb>Ne... plus\u003c/b> significa «non più».","titolo":"La negazione: ne... plus, ne... jamais, ne... personne, ne... rien"},{"esempi":[["Il y a trente ans, ça existait seulement dans les films.","Trent'anni fa esisteva solo nei film."],["Internet existe depuis 1994.","Internet esiste dal 1994."],["Tout est différent depuis l'arrivée des portables.","Tutto è diverso dall'arrivo dei cellulari."],["On utilise le GPS pour ne pas se perdre.","Si usa il GPS per non perdersi."]],"esercizi":[{"alt":[],"domanda":"Internet existe ___ plus de vingt ans.","it":"Internet esiste da più di vent'anni.","risposta":"depuis","tipo":"completa"},{"alt":[],"domanda":"___ trente ans, on écrivait des lettres.","it":"Trent'anni fa si scrivevano lettere.","risposta":"Il y a","tipo":"completa"},{"alt":[],"domanda":"J'utilise mon smartphone ___ m'informer.","it":"Uso lo smartphone per informarmi.","risposta":"pour","tipo":"completa"},{"corretta":1,"domanda":"J'ai un smartphone ___ deux ans.","it":"Ho uno smartphone da due anni.","opzioni":["il y a","depuis","pour"],"tipo":"scelta"},{"corretta":1,"domanda":"___ dix ans, j'avais un yo-yo.","it":"Dieci anni fa avevo uno yo-yo.","opzioni":["Depuis","Il y a","Pour"],"tipo":"scelta"},{"corretta":0,"domanda":"On utilise Internet pour ___ courses.","it":"Si usa Internet per la spesa.","opzioni":["les","faire","de"],"tipo":"scelta"},{"corretta":1,"domanda":"Depuis si usa con:","it":"un'azione che continua","opzioni":["un'azione finita","un'azione che continua","uno scopo"],"tipo":"scelta"},{"alt":[],"domanda":"Tout est différent ___ l'arrivée d'Internet.","it":"Tutto è diverso dall'arrivo di Internet.","risposta":"depuis","tipo":"completa"},{"alt":[],"domanda":"Il GPS esiste da molto tempo.","it":"","risposta":"Le GPS existe depuis longtemps.","tipo":"traduci"},{"alt":[],"domanda":"Vent'anni fa non c'erano smartphone.","it":"","risposta":"Il y a vingt ans, il n'y avait pas de smartphones.","tipo":"traduci"}],"id":"a3e2g4","regole":["\u003cb>il y a\u003c/b> + quantità di tempo, con un tempo passato: \u003cb>Il y a\u003c/b> trente ans, ça existait seulement dans les films.","\u003cb>depuis\u003c/b> + data / quantità di tempo / evento, con il presente: Internet existe \u003cb>depuis\u003c/b> 1994 / \u003cb>depuis\u003c/b> plus de vingt ans / \u003cb>depuis\u003c/b> l'arrivée des portables.","scopo: \u003cb>pour + infinito\u003c/b>: On utilise Internet \u003cb>pour\u003c/b> écouter de la musique.","\u003cb>pour + nome\u003c/b>: On utilise Internet \u003cb>pour\u003c/b> les courses."],"spiegazione":"\u003cb>Il y a\u003c/b> situa un fatto nel passato (= fa). \u003cb>Depuis\u003c/b> indica l'inizio di un'azione che continua ancora (= da). \u003cb>Pour\u003c/b> esprime lo scopo.","titolo":"Depuis e il y a; esprimere lo scopo"}],"id":"ado3-etape2","name":"Étape 2 – Générations","sources":["Adomania 3 – Étape 2"],"verbs":[{"aux":"avoir","gruppo":"3","id":"a3e2b0","inf":"avoir","it":"avere","nota":"Imparfait: radice di «nous avons» (av-) + -ais, -ais, -ait, -ions, -iez, -aient.","tempi":{"imparfait":["j'avais","tu avais","il/elle/on avait","nous avions","vous aviez","ils/elles avaient"]}},{"aux":"avoir","gruppo":"3","id":"a3e2b1","inf":"être","it":"essere","nota":"Unico verbo con radice irregolare all'imparfait: ét-.","tempi":{"imparfait":["j'étais","tu étais","il/elle/on était","nous étions","vous étiez","ils/elles étaient"]}},{"aux":"avoir","gruppo":"3","id":"a3e2b2","inf":"faire","it":"fare","nota":"Radice di «nous faisons»: fais-.","tempi":{"imparfait":["je faisais","tu faisais","il/elle/on faisait","nous faisions","vous faisiez","ils/elles faisaient"]}},{"aux":"avoir","gruppo":"1","id":"a3e2b3","inf":"écouter","it":"ascoltare","nota":"","tempi":{"imparfait":["j'écoutais","tu écoutais","il/elle/on écoutait","nous écoutions","vous écoutiez","ils/elles écoutaient"]}},{"aux":"être","gruppo":"3","id":"a3e2b4","inf":"se souvenir","it":"ricordarsi","nota":"se souvenir de + nome / se souvenir que + frase","tempi":{"présent":["je me souviens","tu te souviens","il/elle/on se souvient","nous nous souvenons","vous vous souvenez","ils/elles se souviennent"]}},{"aux":"avoir","gruppo":"3","id":"a3e2b5","inf":"servir","it":"servire","nota":"Ça sert à + infinito.","tempi":{"présent":["je sers","tu sers","il/elle/on sert","nous servons","vous servez","ils/elles servent"]}}],"vocab":[{"ex_fr":"","ex_it":"","fr":"À quoi ça sert ? / Ça sert à quoi ?","genere":"","id":"a3e2v0","it":"A che cosa serve?","tema":"Descrivere un oggetto","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"Quelle est sa fonction ?","genere":"","id":"a3e2v1","it":"Qual è la sua funzione?","tema":"Descrivere un oggetto","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"Ça sert à jouer.","genere":"","id":"a3e2v2","it":"Serve a giocare.","tema":"Descrivere un oggetto","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"Ça permet d'écouter des cassettes.","genere":"","id":"a3e2v3","it":"Permette di ascoltare delle cassette.","tema":"Descrivere un oggetto","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"C'est en quelle matière ? / C'est en quoi ?","genere":"","id":"a3e2v4","it":"Di che materiale è?","tema":"Descrivere un oggetto","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"C'est en plastique.","genere":"","id":"a3e2v5","it":"È di plastica.","tema":"Descrivere un oggetto","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"Ça a quelle forme ?","genere":"","id":"a3e2v6","it":"Che forma ha?","tema":"Descrivere un oggetto","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"C'est en forme de brique.","genere":"","id":"a3e2v7","it":"È a forma di mattone.","tema":"Descrivere un oggetto","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"C'est de quelle couleur ?","genere":"","id":"a3e2v8","it":"Di che colore è?","tema":"Descrivere un oggetto","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"C'est de toutes les couleurs.","genere":"","id":"a3e2v9","it":"È di tutti i colori.","tema":"Descrivere un oggetto","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"un bouton","genere":"m","id":"a3e2v10","it":"un pulsante, un bottone","tema":"Gli oggetti","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un écran","genere":"m","id":"a3e2v11","it":"uno schermo","tema":"Gli oggetti","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un fil","genere":"m","id":"a3e2v12","it":"un filo","tema":"Gli oggetti","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un objet","genere":"m","id":"a3e2v13","it":"un oggetto","tema":"Gli oggetti","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un machin (fam.)","genere":"m","id":"a3e2v14","it":"un coso, un aggeggio","tema":"Gli oggetti","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un truc (fam.)","genere":"m","id":"a3e2v15","it":"una cosa, un coso","tema":"Gli oggetti","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"une pile","genere":"f","id":"a3e2v16","it":"una pila","tema":"Gli oggetti","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un souvenir","genere":"m","id":"a3e2v17","it":"un ricordo, un souvenir","tema":"Gli oggetti","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un yo-yo","genere":"m","id":"a3e2v18","it":"uno yo-yo","tema":"Gli oggetti","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un flipper","genere":"m","id":"a3e2v19","it":"un flipper","tema":"Gli oggetti","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un baladeur","genere":"m","id":"a3e2v20","it":"un walkman, un lettore portatile","tema":"Gli oggetti","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"une cassette audio","genere":"f","id":"a3e2v21","it":"una musicassetta","tema":"Gli oggetti","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"une disquette","genere":"f","id":"a3e2v22","it":"un floppy disk","tema":"Gli oggetti","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"une console de jeux","genere":"f","id":"a3e2v23","it":"una console per videogiochi","tema":"Gli oggetti","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un sac-ceinture","genere":"m","id":"a3e2v24","it":"un marsupio","tema":"Gli oggetti","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"marcher avec des piles","genere":"","id":"a3e2v25","it":"funzionare a pile","tema":"Gli oggetti","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"enregistrer des données","genere":"","id":"a3e2v26","it":"registrare dei dati","tema":"Gli oggetti","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"faire des calculs","genere":"","id":"a3e2v27","it":"fare dei calcoli","tema":"Gli oggetti","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"être à la mode","genere":"","id":"a3e2v28","it":"essere di moda","tema":"Gli oggetti","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"ancien(ne)","genere":"","id":"a3e2v29","it":"vecchio / vecchia, antico / antica","tema":"La descrizione","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"bizarre","genere":"","id":"a3e2v30","it":"strano / strana","tema":"La descrizione","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"lourd(e)","genere":"","id":"a3e2v31","it":"pesante","tema":"La descrizione","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"léger / légère","genere":"","id":"a3e2v32","it":"leggero / leggera","tema":"La descrizione","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"moche (fam.)","genere":"","id":"a3e2v33","it":"brutto / brutta","tema":"La descrizione","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"pratique","genere":"","id":"a3e2v34","it":"pratico / pratica","tema":"La descrizione","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"sans fil","genere":"","id":"a3e2v35","it":"senza fili","tema":"La descrizione","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"utile","genere":"","id":"a3e2v36","it":"utile","tema":"La descrizione","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"de toutes les couleurs","genere":"","id":"a3e2v37","it":"di tutti i colori","tema":"Colore, forma e materiale","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"fluorescent(e)","genere":"","id":"a3e2v38","it":"fluorescente","tema":"Colore, forma e materiale","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"fluo","genere":"","id":"a3e2v39","it":"fluo","tema":"Colore, forma e materiale","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"une brique","genere":"f","id":"a3e2v40","it":"un mattone","tema":"Colore, forma e materiale","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un cercle","genere":"m","id":"a3e2v41","it":"un cerchio","tema":"Colore, forma e materiale","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"allongé(e)","genere":"","id":"a3e2v42","it":"allungato / allungata","tema":"Colore, forma e materiale","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"carré(e)","genere":"","id":"a3e2v43","it":"quadrato / quadrata","tema":"Colore, forma e materiale","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"rectangulaire","genere":"","id":"a3e2v44","it":"rettangolare","tema":"Colore, forma e materiale","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"le bois","genere":"m","id":"a3e2v45","it":"il legno","tema":"Colore, forma e materiale","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"le métal","genere":"m","id":"a3e2v46","it":"il metallo","tema":"Colore, forma e materiale","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"le plastique","genere":"m","id":"a3e2v47","it":"la plastica","tema":"Colore, forma e materiale","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"le tissu","genere":"m","id":"a3e2v48","it":"il tessuto, la stoffa","tema":"Colore, forma e materiale","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"à l'époque (de mes parents)","genere":"","id":"a3e2v49","it":"all'epoca (dei miei genitori)","tema":"Le espressioni di tempo","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"ça date de 1982","genere":"","id":"a3e2v50","it":"risale al 1982","tema":"Le espressioni di tempo","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"ça date des années quatre-vingts","genere":"","id":"a3e2v51","it":"risale agli anni Ottanta","tema":"Le espressioni di tempo","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"(dans) les années quatre-vingts","genere":"","id":"a3e2v52","it":"(negli) anni Ottanta","tema":"Le espressioni di tempo","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"dans mon enfance","genere":"","id":"a3e2v53","it":"nella mia infanzia","tema":"Le espressioni di tempo","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"jusqu'à (l'arrivée)","genere":"","id":"a3e2v54","it":"fino a (l'arrivo)","tema":"Le espressioni di tempo","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"jusqu'en (1980)","genere":"","id":"a3e2v55","it":"fino al (1980)","tema":"Le espressioni di tempo","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"une décennie","genere":"f","id":"a3e2v56","it":"un decennio","tema":"Le espressioni di tempo","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"aujourd'hui","genere":"","id":"a3e2v57","it":"oggi","tema":"Le espressioni di tempo","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"avant","genere":"","id":"a3e2v58","it":"prima","tema":"Le espressioni di tempo","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"environ (30 ans)","genere":"","id":"a3e2v59","it":"circa (30 anni)","tema":"Le espressioni di tempo","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"(depuis) longtemps","genere":"","id":"a3e2v60","it":"(da) molto tempo","tema":"Le espressioni di tempo","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"maintenant","genere":"","id":"a3e2v61","it":"adesso","tema":"Le espressioni di tempo","tipo":"aggettivo"},{"ex_fr":"","ex_it":"","fr":"se souvenir de","genere":"","id":"a3e2v62","it":"ricordarsi di","tema":"I ricordi","tipo":"verbo"},{"ex_fr":"","ex_it":"","fr":"se souvenir que","genere":"","id":"a3e2v63","it":"ricordarsi che","tema":"I ricordi","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"une chanson culte","genere":"f","id":"a3e2v64","it":"una canzone cult","tema":"I ricordi","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un film culte","genere":"m","id":"a3e2v65","it":"un film cult","tema":"I ricordi","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un magnétoscope","genere":"m","id":"a3e2v66","it":"un videoregistratore","tema":"I ricordi","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un témoignage","genere":"m","id":"a3e2v67","it":"una testimonianza","tema":"I ricordi","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"une époque passée","genere":"f","id":"a3e2v68","it":"un'epoca passata","tema":"I ricordi","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"une habitude","genere":"f","id":"a3e2v69","it":"un'abitudine","tema":"I ricordi","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"enregistrer des chansons","genere":"","id":"a3e2v70","it":"registrare delle canzoni","tema":"I ricordi","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"louer des cassettes vidéo","genere":"","id":"a3e2v71","it":"noleggiare delle videocassette","tema":"I ricordi","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"l'adolescence","genere":"f","id":"a3e2v72","it":"l'adolescenza","tema":"I ricordi","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"s'habiller","genere":"","id":"a3e2v73","it":"vestirsi","tema":"I ricordi","tipo":"verbo"},{"ex_fr":"","ex_it":"","fr":"un écran tactile","genere":"m","id":"a3e2v74","it":"un touch screen","tema":"Le nuove tecnologie","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un GPS","genere":"m","id":"a3e2v75","it":"un navigatore GPS","tema":"Le nuove tecnologie","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un smartphone","genere":"m","id":"a3e2v76","it":"uno smartphone","tema":"Le nuove tecnologie","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"la 3D / en 3D","genere":"f","id":"a3e2v77","it":"il 3D / in 3D","tema":"Le nuove tecnologie","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"écrire des lettres","genere":"","id":"a3e2v78","it":"scrivere delle lettere","tema":"Le nuove tecnologie","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"un numéro de téléphone","genere":"m","id":"a3e2v79","it":"un numero di telefono","tema":"Le nuove tecnologie","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"se perdre","genere":"","id":"a3e2v80","it":"perdersi","tema":"Le nuove tecnologie","tipo":"verbo"},{"ex_fr":"","ex_it":"","fr":"une cabine téléphonique","genere":"f","id":"a3e2v81","it":"una cabina telefonica","tema":"Le nuove tecnologie","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"une encyclopédie","genere":"f","id":"a3e2v82","it":"un'enciclopedia","tema":"Le nuove tecnologie","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"s'informer","genere":"","id":"a3e2v83","it":"informarsi","tema":"Le nuove tecnologie","tipo":"verbo"},{"ex_fr":"","ex_it":"","fr":"la science-fiction","genere":"f","id":"a3e2v84","it":"la fantascienza","tema":"Le nuove tecnologie","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"la réalité","genere":"f","id":"a3e2v85","it":"la realtà","tema":"Le nuove tecnologie","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un siècle","genere":"m","id":"a3e2v86","it":"un secolo","tema":"Cultura: Timescope","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un ingénieur","genere":"m","id":"a3e2v87","it":"un ingegnere","tema":"Cultura: Timescope","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"une borne de réalité virtuelle","genere":"f","id":"a3e2v88","it":"una postazione di realtà virtuale","tema":"Cultura: Timescope","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"voyager dans le temps","genere":"","id":"a3e2v89","it":"viaggiare nel tempo","tema":"Cultura: Timescope","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"un rêve","genere":"m","id":"a3e2v90","it":"un sogno","tema":"Cultura: Timescope","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"des jumelles","genere":"pl","id":"a3e2v91","it":"un binocolo","tema":"Cultura: Timescope","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"un casque de réalité virtuelle","genere":"m","id":"a3e2v92","it":"un visore di realtà virtuale","tema":"Cultura: Timescope","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"tourner à 360 degrés","genere":"","id":"a3e2v93","it":"girare a 360 gradi","tema":"Cultura: Timescope","tipo":"espressione"},{"ex_fr":"","ex_it":"","fr":"le paysage","genere":"m","id":"a3e2v94","it":"il paesaggio","tema":"Cultura: Timescope","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"une prison","genere":"f","id":"a3e2v95","it":"una prigione","tema":"Cultura: Timescope","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"une forteresse","genere":"f","id":"a3e2v96","it":"una fortezza","tema":"Cultura: Timescope","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"le Moyen Âge","genere":"m","id":"a3e2v97","it":"il Medioevo","tema":"Cultura: Timescope","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"la Révolution française","genere":"f","id":"a3e2v98","it":"la Rivoluzione francese","tema":"Cultura: Timescope","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"la prise de la Bastille","genere":"f","id":"a3e2v99","it":"la presa della Bastiglia","tema":"Cultura: Timescope","tipo":"nome"},{"ex_fr":"","ex_it":"","fr":"la fête nationale","genere":"f","id":"a3e2v100","it":"la festa nazionale","tema":"Cultura: Timescope","tipo":"nome"}],"isExample":false}];</script>
+<script id="app">
+(function(){
+const PRISTINE = '<!doctype html>' + document.documentElement.outerHTML;
+/* ================= util ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Math.random().toString(36).slice(2,10) + Date.now().toString(36).slice(-4);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const lsGet = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(_) { return d; } };
+const lsSet = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(_) {} };
+const fmtDate = t => { try { return new Date(t).toLocaleDateString('it-CH', { day:'numeric', month:'short', year:'numeric' }); } catch(_) { return ''; } };
+const IC = {
+  speak:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>',
+  star:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2-5.5-2.9-5.5 2.9 1-6.2L3 9.6l6.2-.9z"/></svg>',
+  edit:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>',
+  del:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>',
+  check:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+  plus:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  search:'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+};
+
+/* ================= voce francese ================= */
+const synth = (typeof speechSynthesis !== 'undefined' && typeof SpeechSynthesisUtterance !== 'undefined') ? speechSynthesis : null;
+let frVoice = null;
+function pickVoice(){ if (!synth) return; const v = synth.getVoices(); frVoice = v.find(x => /^fr[-_]FR/i.test(x.lang)) || v.find(x => /^fr/i.test(x.lang)) || null; }
+if (synth) { pickVoice(); try { synth.addEventListener('voiceschanged', pickVoice); } catch(_){} }
+function say(t){ if (!synth || !t) return; synth.cancel(); const u = new SpeechSynthesisUtterance(String(t).replace(/\(e\)|\(s\)|\(es\)/g,'')); u.lang = 'fr-FR'; if (frVoice) u.voice = frVoice; u.rate = 0.9; synth.speak(u); }
+
+/* ================= confronto risposte ================= */
+const noAcc = s => s.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/œ/g,'oe').replace(/æ/g,'ae');
+const norm = s => String(s ?? '').toLowerCase().replace(/[’`´]/g,"'").replace(/\s*'\s*/g,"'").replace(/[.!?¿¡,;:«»"]/g,' ').replace(/\s+/g,' ').trim();
+function variants(ans){
+  const out = new Set();
+  String(ans ?? '').split(/\s*(?:\||\/\/)\s*/).forEach(a => {
+    a = a.trim(); if (!a) return;
+    // "allé(e)" → allé, allée
+    const withP = a.replace(/\(([^)]*)\)/g, '$1'), noP = a.replace(/\([^)]*\)/g, '');
+    [a, withP, noP].forEach(x => out.add(norm(x)));
+  });
+  return [...out].filter(Boolean);
+}
+function check(input, ans, alt){
+  const g = norm(input); if (!g) return 'bad';
+  const vs = variants(ans).concat((alt || []).flatMap(variants));
+  if (vs.includes(g)) return 'ok';
+  if (vs.some(v => noAcc(v) === noAcc(g))) return 'near';
+  return 'bad';
+}
+
+/* ================= stato ================= */
+const S = { dl: null, isAdmin: false, preview: false, viewOnly(){ return this.store === 'embed' || this.store === 'off' || this.preview || (this.store === 'db' && !this.isAdmin); }, book: 'ADOMA1', etapes: [], cur: null, tab: 'voc', store: 'none', col: null, sample: null, imgLimits: null };
+const EXAMPLE = {
+  id: 'esempio', isExample: true, name: 'Esempio · Se présenter', created: Date.now(), sources: ['Esempio incluso, non salvato'],
+  vocab: [
+    ['bonjour','buongiorno','espressione','','Salutare'],['salut','ciao','espressione','','Salutare'],['au revoir','arrivederci','espressione','','Salutare'],['merci','grazie','espressione','','Salutare'],
+    ['le garçon','il ragazzo','nome','m','Le persone'],['la fille','la ragazza','nome','f','Le persone'],["l'ami","l'amico",'nome','m','Le persone'],["l'amie","l'amica",'nome','f','Le persone'],['les parents','i genitori','nome','pl','Le persone'],
+    ['la maison','la casa','nome','f','La casa e la scuola'],["l'école","la scuola",'nome','f','La casa e la scuola'],['le livre','il libro','nome','m','La casa e la scuola'],['le cahier','il quaderno','nome','m','La casa e la scuola']
+  ].map(([fr,it,tipo,genere,tema]) => ({ id: uid(), fr, it, tipo, genere, tema, ex_fr: '', ex_it: '' })),
+  verbs: [
+    { id: uid(), inf: 'être', it: 'essere', gruppo: '3', aux: 'avoir', tempi: { 'présent': ['je suis','tu es','il/elle/on est','nous sommes','vous êtes','ils/elles sont'] }, nota: 'Verbo irregolare, da imparare a memoria.' },
+    { id: uid(), inf: 'avoir', it: 'avere', gruppo: '3', aux: 'avoir', tempi: { 'présent': ["j'ai",'tu as','il/elle/on a','nous avons','vous avez','ils/elles ont'] }, nota: '' },
+    { id: uid(), inf: "s'appeler", it: 'chiamarsi', gruppo: '1', aux: 'être', tempi: { 'présent': ["je m'appelle","tu t'appelles","il/elle/on s'appelle",'nous nous appelons','vous vous appelez',"ils/elles s'appellent"] }, nota: 'Raddoppia la l davanti a una e muta: appelle.' }
+  ],
+  grammar: [{
+    id: uid(), titolo: "Gli articoli determinativi (le, la, l', les)",
+    spiegazione: "In francese l'articolo determinativo cambia secondo il genere e il numero del nome, come in italiano.",
+    regole: ['<b>le</b> davanti a un nome maschile singolare: le livre', '<b>la</b> davanti a un nome femminile singolare: la maison', "<b>l'</b> davanti a vocale o h muta: l'ami, l'école", '<b>les</b> per tutti i nomi plurali: les parents'],
+    esempi: [['le garçon','il ragazzo'],["l'école",'la scuola'],['les filles','le ragazze']],
+    esercizi: [
+      { tipo:'completa', domanda:'___ livre', risposta:'le', alt:[], it:'il libro' },
+      { tipo:'completa', domanda:'___ maison', risposta:'la', alt:[], it:'la casa' },
+      { tipo:'completa', domanda:'___ ami', risposta:"l'", alt:['l'], it:"l'amico" },
+      { tipo:'scelta', domanda:'___ parents', opzioni:['le','la','les'], corretta:2, it:'i genitori' },
+      { tipo:'scelta', domanda:'___ école', opzioni:['la',"l'",'le'], corretta:1, it:'la scuola' },
+      { tipo:'traduci', domanda:'la ragazza', risposta:'la fille', alt:[], it:'' }
+    ]
+  }]
+};
+
+/* ================= salvataggio ================= */
+const known = id => new Set(lsGet('fr-known-' + id, []));
+function setKnown(eid, vid, on){ const k = known(eid); on ? k.add(vid) : k.delete(vid); lsSet('fr-known-' + eid, [...k]); }
+
+async function initStore(){
+  let emb = Array.isArray(window.__FR_DATA) ? window.__FR_DATA : null;
+  if (!emb) { try { emb = JSON.parse(document.getElementById('embedData').textContent); } catch(_) {} }
+  if (Array.isArray(emb) && emb.length) {
+    S.etapes = emb; S.store = 'embed';
+    $('#storeTag').textContent = 'Copia esportata · solo consultazione';
+    $('#storeTag').classList.add('ok');
+    return;
+  }
+  const C = window.claude;
+  let db = null, user = null;
+  if (C && C.use) {
+    [db, user, S.sample, S.dl] = await Promise.all([C.use('db').catch(()=>null), C.use('user').catch(()=>null), C.use('sample').catch(()=>null), C.use('downloads').catch(()=>null)]);
+    if (S.sample) { try { S.imgLimits = (await S.sample.limits()).images || null; } catch(_) {} }
+  }
+  if (db) {
+    try {
+      // étapes condivise: tutti quelli che hanno accesso leggono, solo docente/editor scrivono
+      S.isAdmin = user && typeof user.canEdit === 'function' ? await Promise.resolve(user.canEdit()).catch(() => false) : false;
+      S.col = db.collection('etapes');
+      // lettura dal server con aggiornamento in tempo reale (le copie in cache possono essere vecchie)
+      S.etapes = await new Promise((resolve, reject) => {
+        let first = true;
+        if (typeof S.col.onSnapshot !== 'function') { S.col.get().then(sn => resolve(snapList(sn)), reject); return; }
+        S.unsub = S.col.onSnapshot(sn => {
+          const list = snapList(sn);
+          if (first) { first = false; resolve(list); return; }
+          applyRemote(list);
+        }, err => { if (first) { first = false; reject(err); } });
+      });
+      // étapes preparate da Claude e pubblicate come file (seed/): si aggiungono una sola volta
+      try {
+        const man = await fetch('seed/manifest.json', { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+        if (man && Array.isArray(man.files) && man.files.length) {
+          const metaRef = db.collection('meta').doc('seeds');
+          const metaSnap = await metaRef.get().catch(() => null);
+          const meta = metaSnap && metaSnap.exists ? metaSnap.data() : null;
+          const done = new Set(meta && Array.isArray(meta.done) ? meta.done : []);
+          const have = new Set(S.etapes.map(e => e.id));
+          const added = [];
+          for (const f of man.files) {
+            if (!f || done.has(f.id) || have.has(f.id)) { if (f && have.has(f.id)) done.add(f.id); continue; }
+            const doc = await fetch('seed/' + f.path, { cache: 'no-store' }).then(r => r.ok ? r.json() : null).catch(() => null);
+            if (!doc || !Array.isArray(doc.vocab)) continue;
+            S.etapes.push(doc); have.add(doc.id);
+            if (S.isAdmin) { try { await S.col.doc(doc.id).set(doc); added.push(doc.id); } catch(_) {} }
+          }
+          if (S.isAdmin && (added.length || man.files.some(f => have.has(f.id) && !(meta && (meta.done || []).includes(f.id))))) {
+            man.files.forEach(f => { if (have.has(f.id)) done.add(f.id); });
+            try { await metaRef.set({ done: [...done], updated: Date.now() }); } catch(_) {}
+          }
+          S.etapes.sort((a, b) => (a.created || 0) - (b.created || 0));
+        }
+      } catch(_) {}
+      // rete di sicurezza: se lo spazio condiviso è vuoto, il docente recupera le sue étapes personali
+      if (!S.etapes.length && S.isAdmin && user) {
+        const uidv = typeof user.id === 'function' ? await Promise.resolve(user.id()).catch(() => null) : null;
+        if (uidv) {
+          const own = (await db.collection('data/users/' + uidv).get()).docs.map(d => d.data()).filter(x => x && Array.isArray(x.vocab));
+          for (const e of own) { try { await S.col.doc(e.id).set(e); S.etapes.push(e); } catch(_) {} }
+        }
+      }
+      S.store = 'db';
+    } catch(err) { S.col = null; S.loadErr = (err && (err.message || err.code)) || 'errore'; }
+  }
+  if (S.store !== 'db' && C && C.use) {
+    // dentro claude.ai ma il salvataggio non risponde: non mostrare una dashboard vuota
+    S.store = 'off'; S.isAdmin = false;
+    $('#loadErr').hidden = false;
+    $('#loadErrMsg').textContent = (db ? 'Sono salvate, ma in questo momento non riesco a leggerle (' + S.loadErr + ').' : 'Questa vista non riesce a collegarsi al salvataggio.') + ' Se hai aperto un file scaricato o caricato su un altro sito: per gli allievi usa il file creato con il pulsante «Esporta … per gli allievi», che contiene già le étapes.';
+    paintRole();
+    return;
+  }
+  if (S.store !== 'db') { S.etapes = lsGet('fr-etapes', []); S.store = 'local'; S.isAdmin = true; }
+  S.etapes.sort((a, b) => (a.created || 0) - (b.created || 0));
+  paintRole();
+}
+function paintRole(){
+  const tag = $('#storeTag');
+  if (S.store === 'embed') return;
+  if (S.store === 'off') { tag.textContent = 'Non collegato'; $('#previewBtn').hidden = true; return; }
+  tag.textContent = S.store === 'local' ? 'Salvataggio solo in questo browser' : S.viewOnly() ? (S.isAdmin ? 'Anteprima allievo · solo consultazione' : 'Allievo · solo consultazione') : 'Docente · puoi modificare';
+  tag.classList.toggle('ok', S.store === 'db');
+  const pv = $('#previewBtn');
+  pv.hidden = !(S.store === 'db' && S.isAdmin);
+  pv.textContent = S.preview ? 'Torna alla vista docente' : 'Vedi come allievo';
+}
+async function persist(e){
+  if (ro(e)) return;
+  e.updated = Date.now();
+  if (S.store === 'db' && S.col) {
+    try { await S.col.doc(e.id).set(JSON.parse(JSON.stringify(e))); return; }
+    catch(err) { toastNote(err && /invalid_argument|permission/i.test(String(err.code || err.message)) ? 'Non hai il permesso di modificare le étapes: solo il docente può farlo.' : 'Non sono riuscito a salvare: ' + (err && err.message || 'errore') + '. Riprova tra poco.'); }
+  } else lsSet('fr-etapes', S.etapes);
+}
+async function removeEtape(e){
+  S.etapes = S.etapes.filter(x => x.id !== e.id);
+  if (S.store === 'db' && S.col) { try { await S.col.doc(e.id).delete(); } catch(_) {} }
+  else lsSet('fr-etapes', S.etapes);
+  try { localStorage.removeItem('fr-known-' + e.id); } catch(_) {}
+}
+function toastNote(msg){ const v = $('#view'); const n = document.createElement('div'); n.className = 'note bad'; n.textContent = msg; v.prepend(n); setTimeout(() => n.remove(), 8000); }
+
+const ro = e => !!(e && e.isExample) || S.viewOnly();
+/* libri: ADOMA1 e ADOMA2 sempre presenti, più quelli usati dalle étapes */
+const DEF_BOOKS = ['ADOMA1', 'ADOMA2'];
+const natCmp = (a, b) => String(a).localeCompare(String(b), 'it', { numeric: true, sensitivity: 'base' });
+function bookList(){
+  const used = new Set(S.etapes.map(e => e.book || ''));
+  const base = S.viewOnly() ? [] : DEF_BOOKS.slice();
+  used.forEach(b => { if (b && !base.includes(b)) base.push(b); });
+  if (S.viewOnly()) base.sort(natCmp);
+  if (used.has('')) base.push('');
+  return base;
+}
+const bookName = b => b || 'Senza libro';
+function bookVars(b){
+  if (!b) return '';
+  const i = bookList().filter(Boolean).indexOf(b) % 4 + 1;
+  return `--bk:var(--bk${i});--bk-soft:var(--bk${i}-soft)`;
+}
+const etapesOf = b => S.etapes.filter(e => (e.book || '') === b).sort((x, y) => natCmp(x.name, y.name));
+const fnameOf = t => (t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9 _-]+/g, '').trim().replace(/\s+/g, '-') || 'etape') + '.html';
+async function exportHtml(list, btn){
+  if (!S.dl) return;
+  const doc = new DOMParser().parseFromString(PRISTINE, 'text/html');
+  doc.querySelectorAll('script').forEach(sc => { const ok = sc.id === 'app' || sc.id === 'embedData' || /cdnjs\.cloudflare\.com\/ajax\/libs\/pdf\.js/.test(sc.src || ''); if (!ok) sc.remove(); });
+  doc.querySelectorAll('meta[http-equiv]').forEach(m => m.remove());
+  const data = JSON.parse(JSON.stringify(list.map(e => Object.assign({}, e, { isExample: false }))));
+  const ed = doc.getElementById('embedData'); const ns = doc.createElement('script'); ns.id = 'embedData';
+  ns.textContent = 'window.__FR_DATA = ' + JSON.stringify(data).replace(/</g, '\\u003c') + ';';
+  ed.replaceWith(ns);
+  const books = [...new Set(list.map(e => e.book || ''))];
+  const title = list.length === 1 ? [list[0].book, list[0].name].filter(Boolean).join(' ') : books.length === 1 && books[0] ? 'Français ' + books[0] : 'Français · Étapes';
+  doc.title = title;
+  const html = '<!doctype html>\n' + doc.documentElement.outerHTML;
+  const fname = fnameOf(title);
+  const old = btn.textContent; btn.disabled = true; btn.textContent = 'Preparo il file…';
+  try { await S.dl.save({ filename: fname, data: new Blob([html], { type: 'text/html' }) }); btn.textContent = 'File salvato'; }
+  catch(err) { btn.textContent = err && err.code === 'declined' ? old : 'Esportazione non riuscita'; }
+  setTimeout(() => { btn.textContent = old; btn.disabled = false; }, 2500);
+}
+// i documenti letti dal database sono congelati: si lavora su copie modificabili
+function snapList(sn){
+  return sn.docs.map(d => d.data()).filter(x => x && Array.isArray(x.vocab)).map(x => JSON.parse(JSON.stringify(x)))
+    .sort((a, b) => (a.created || 0) - (b.created || 0));
+}
+function applyRemote(list){
+  // non interrompere chi sta scrivendo o creando un'étape
+  if ((typeof crBusy !== 'undefined' && crBusy) || V.editId || V.renaming) { S.pendingRemote = list; return; }
+  const prevCur = S.cur;
+  S.etapes = list; S.pendingRemote = null;
+  if (prevCur && prevCur !== 'esempio' && !list.some(e => e.id === prevCur)) {
+    const f = etapesOf(S.book)[0]; S.cur = f ? f.id : null;
+  } else if (prevCur === 'esempio' && list.length) {
+    const last = list[list.length - 1]; S.book = last.book || ''; S.cur = last.id;
+  }
+  renderAll();
+}
+const curE = () => S.cur === 'esempio' ? EXAMPLE : S.etapes.find(e => e.id === S.cur);
+
+/* ================= lista étapes ================= */
+function renderEtapes(){
+  const bl = bookList();
+  if (!bl.includes(S.book)) S.book = bl[0] ?? '';
+  $('#books').innerHTML = bl.map(b => { const n = etapesOf(b).length; return `<button class="book${b ? '' : ' none'}" type="button" data-book="${esc(b)}" aria-pressed="${S.book === b}" style="${bookVars(b)}"><span class="sp"></span><span><b>${esc(bookName(b))}</b><small>${n} ${n === 1 ? 'étape' : 'étapes'}</small></span></button>`; }).join('');
+  $('#books').querySelectorAll('[data-book]').forEach(x => x.onclick = () => {
+    S.book = x.dataset.book;
+    const first = etapesOf(S.book)[0];
+    if (first) { S.cur = first.id; S.tab = 'voc'; resetViewState(); }
+    else if (S.etapes.length) S.cur = null;
+    closeCreator(); renderAll();
+  });
+  if (!S.etapes.length && S.viewOnly()) { $('#books').innerHTML = ''; $('#shelfTitle').textContent = S.store === 'off' ? 'Étapes non caricate: vedi il messaggio qui sotto.' : 'Il docente non ha ancora pubblicato étapes.'; $('#etapes').innerHTML = ''; $('#expAll').hidden = $('#expBook').hidden = true; return; }
+  $('#shelfTitle').innerHTML = S.etapes.length ? `<span class="bkpill" style="${bookVars(S.book)}${S.book ? '' : ';background:var(--muted)'}">${esc(bookName(S.book))}</span> Étapes del libro` : 'Étape di esempio';
+  const box = $('#etapes');
+  const list = S.etapes.length ? etapesOf(S.book) : S.viewOnly() ? [] : [EXAMPLE];
+  box.innerHTML = (S.etapes.length && !list.length ? `<span class="muted">In ${esc(bookName(S.book))} non ci sono ancora étapes.</span>` : '') + list.map(e => `<button class="et${e.isExample ? ' ex' : ''}" type="button" data-id="${esc(e.id)}" aria-pressed="${S.cur === e.id}"><b>${esc(e.name)}</b><small>${e.vocab.length} voc · ${e.verbs.length} verbi · ${e.grammar.length} gramm.</small></button>`).join('')
+    + (S.viewOnly() ? '' : `<button class="et new" type="button" id="etNew">${IC.plus} Nuova étape${S.book ? ' in ' + esc(S.book) : ''}</button>`);
+  $('#etCount').textContent = S.store === 'embed' ? 'Copia per gli allievi' : S.viewOnly() ? (S.etapes.length ? 'Solo consultazione' : '') : S.etapes.length ? S.etapes.length + (S.etapes.length === 1 ? ' étape salvata' : ' étapes salvate') : 'Nessuna étape salvata';
+  box.querySelectorAll('.et[data-id]').forEach(b => b.onclick = () => { S.cur = b.dataset.id; S.tab = 'voc'; resetViewState(); closeCreator(); renderAll(); $('#view').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  if ($('#etNew')) $('#etNew').onclick = () => openCreator(null);
+  const canExp = S.dl && !S.viewOnly();
+  const ea = $('#expAll'); ea.hidden = !(canExp && bl.filter(b => etapesOf(b).length).length > 1); ea.onclick = () => exportHtml(S.etapes, ea);
+  const eb = $('#expBook'); const inBook = etapesOf(S.book);
+  eb.hidden = !(canExp && S.book && inBook.length); eb.textContent = 'Esporta ' + bookName(S.book) + ' per gli allievi'; eb.onclick = () => exportHtml(inBook, eb);
+}
+
+/* ================= creazione dai PDF ================= */
+let crFiles = [], crTarget = null, crAbort = null, crBusy = false;
+function openCreator(target){
+  if (S.viewOnly()) return;
+  if (crBusy) { $('#creator').scrollIntoView({ behavior: 'smooth' }); return; }
+  crTarget = target; crFiles = [];
+  $('#crTitle').textContent = target ? 'Aggiungi PDF a «' + target.name + '»' : 'Nuova étape';
+  $('#crNameRow').hidden = !!target;
+  $('#crBookRow').hidden = !!target;
+  const bl = bookList().filter(Boolean);
+  $('#crBook').innerHTML = bl.map(b => `<option value="${esc(b)}"${b === S.book ? ' selected' : ''}>${esc(b)}</option>`).join('') + '<option value="__new">Nuovo libro…</option>';
+  if (!S.book) $('#crBook').value = bl[0];
+  $('#crBookNew').hidden = true; $('#crBookNew').value = '';
+  $('#crName').value = target ? target.name : 'Étape ' + (etapesOf($('#crBook').value).length + 1);
+  $('#crGo').textContent = target ? 'Aggiungi all\'étape' : 'Crea l\'étape';
+  $('#crNote').hidden = true; $('#crRun').hidden = true; $('#crLog').innerHTML = '';
+  renderFiles();
+  $('#creator').hidden = false;
+  if (!S.sample) showCrNote('Per leggere i PDF serve che la pagina possa chiedere a Claude: aprila da claude.ai. Le étapes già salvate restano consultabili.', true);
+  $('#creator').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => (target ? $('#drop') : $('#crName')).focus(), 250);
+}
+function closeCreator(){ if (crBusy) return; $('#creator').hidden = true; }
+function showCrNote(msg, bad){ const n = $('#crNote'); n.textContent = msg; n.className = 'note' + (bad ? ' bad' : ''); n.hidden = false; }
+function renderFiles(){
+  $('#fileList').innerHTML = crFiles.map((f, i) => `<div class="file"><span>${esc(f.name)}</span><small>${(f.size / 1024 / 1024).toFixed(1)} MB</small>${crBusy ? '' : `<button class="icbtn" type="button" data-rm="${i}" aria-label="Togli ${esc(f.name)}">${IC.del}</button>`}</div>`).join('');
+  $('#fileList').querySelectorAll('[data-rm]').forEach(b => b.onclick = () => { crFiles.splice(+b.dataset.rm, 1); renderFiles(); });
+  $('#crGo').disabled = crBusy || !crFiles.length || !S.sample;
+}
+function addFiles(list){
+  [...list].forEach(f => { if (/pdf$/i.test(f.type) || /\.pdf$/i.test(f.name)) crFiles.push(f); });
+  renderFiles();
+}
+const drop = $('#drop');
+drop.onclick = () => $('#fileInp').click();
+drop.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#fileInp').click(); } };
+$('#fileInp').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
+drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); };
+drop.ondragleave = () => drop.classList.remove('over');
+drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); addFiles(e.dataTransfer.files); };
+$('#crClose').onclick = closeCreator;
+$('#crBook').onchange = () => {
+  const isNew = $('#crBook').value === '__new';
+  $('#crBookNew').hidden = !isNew;
+  if (isNew) $('#crBookNew').focus();
+  else if (/^Étape \d+$/.test($('#crName').value)) $('#crName').value = 'Étape ' + (etapesOf($('#crBook').value).length + 1);
+};
+$('#crStop').onclick = () => { if (crAbort) crAbort.abort(); };
+
+function log(msg, cls){ const d = document.createElement('div'); if (cls) d.className = cls; d.textContent = msg; $('#crLog').append(d); $('#crLog').scrollTop = 1e6; return d; }
+
+const PROMPT = (what) => `Sei un docente di francese per allievi di lingua italiana (scuola media, Svizzera italiana).
+Ti do ${what}. Estrai TUTTO il materiale da imparare presente, senza tralasciare nulla (ogni parola di ogni lista o tabella, ogni verbo, ogni regola), e preparalo per lo studio. Traduzioni sempre dal francese all'italiano.
+
+Rispondi SOLO con JSON valido, senza testo prima o dopo, con questa forma:
+{"vocaboli":[{"fr":"le chat","it":"il gatto","tipo":"nome","genere":"m","tema":"Gli animali","ex_fr":"","ex_it":""}],
+ "verbi":[{"inf":"aller","it":"andare","gruppo":"3","aux":"être","tempi":{"présent":["je vais","tu vas","il/elle/on va","nous allons","vous allez","ils/elles vont"]},"nota":""}],
+ "grammatica":[{"titolo":"","spiegazione":"","regole":[""],"esempi":[["frase francese","traduzione italiana"]],
+   "esercizi":[{"tipo":"completa","domanda":"Je ___ italien. (être)","risposta":"suis","alt":[],"it":"Sono italiano."},
+               {"tipo":"scelta","domanda":"___ maison","opzioni":["le","la","les"],"corretta":1,"it":"la casa"},
+               {"tipo":"traduci","domanda":"Io ho un fratello.","risposta":"J'ai un frère.","alt":[],"it":""}]}]}
+
+Regole:
+- vocaboli: ogni parola o espressione francese da imparare. "tipo" è uno tra nome, verbo, aggettivo, avverbio, espressione, altro. Per i nomi scrivi in "fr" l'articolo determinativo (le, la, l', les) e indica "genere": "m", "f" o "pl" (anche con l'). Per le altre parole "genere" è "". Se un aggettivo ha forma maschile e femminile scrivile così: "grand / grande". "tema" è il titolo della sezione o dell'argomento, in italiano. Usa la traduzione italiana del materiale se c'è, altrimenti scrivila tu. "ex_fr" ed "ex_it": una frase semplice (livello A1-A2) solo se aiuta, altrimenti "".
+- verbi: i verbi di cui il materiale mostra la coniugazione o che sono presentati come verbi da coniugare. "présent" sempre completo con 6 forme e pronome (je/j', tu, il/elle/on, nous, vous, ils/elles). Aggiungi altri tempi solo se compaiono nel materiale ("passé composé", "imparfait", "futur simple", "futur proche", "impératif" con 3 forme, ecc.), sempre con le forme complete. "gruppo": "1", "2" o "3". "aux": "avoir" o "être". I verbi che compaiono solo come parole di una lista vanno in vocaboli con tipo "verbo".
+- grammatica: un elemento per ogni argomento di grammatica (regole, tabelle, schemi). "titolo" in italiano, con il termine francese se utile. "spiegazione": chiara, in italiano, per un allievo di 12-14 anni. "regole": elenco di regole brevi; puoi mettere in evidenza con <b>…</b>. "esempi": almeno 4 coppie. "esercizi": almeno 8, misti tra i tre tipi; nei "completa" il vuoto è ___ e tra parentesi l'indicazione; "alt" contiene altre risposte corrette; "it" è la traduzione italiana della frase.
+- Ignora numeri di pagina, nomi degli allievi, consegne del libro. Se ci sono esercizi già svolti a mano, usane il contenuto corretto ma non copiare eventuali errori.
+- Se una parte non c'è, metti un array vuoto.`;
+
+async function fileToUnits(file, onPage){
+  const data = new Uint8Array(await file.arrayBuffer());
+  const pdf = await pdfjsLib.getDocument({ data }).promise;
+  const units = []; let txt = '', txtFrom = 0, imgs = [], imgFrom = 0;
+  const maxImgs = S.imgLimits ? Math.max(1, Math.min(3, S.imgLimits.maxCount || 1)) : 0;
+  const flushTxt = to => { if (txt.trim()) units.push({ kind: 'text', text: txt, from: txtFrom, to }); txt = ''; };
+  const flushImg = to => { if (imgs.length) units.push({ kind: 'img', images: imgs, from: imgFrom, to }); imgs = []; };
+  for (let p = 1; p <= pdf.numPages; p++) {
+    onPage(p, pdf.numPages);
+    const page = await pdf.getPage(p);
+    const tc = await page.getTextContent();
+    let t = ''; let lastY = null;
+    tc.items.forEach(it => { const y = it.transform ? it.transform[5] : null; if (lastY !== null && y !== null && Math.abs(y - lastY) > 4) t += '\n'; else if (t && !t.endsWith(' ')) t += ' '; t += it.str; lastY = y; });
+    const solid = t.replace(/\s/g, '').length;
+    if (solid >= 150) {
+      flushImg(p - 1);
+      if (!txt) txtFrom = p;
+      txt += `\n--- pagina ${p} ---\n` + t;
+      if (txt.length > 6000) flushTxt(p);
+    } else {
+      flushTxt(p - 1);
+      if (!maxImgs) throw new Error('la pagina ' + p + ' è una scansione e in questa vista non si possono inviare immagini a Claude');
+      const vp1 = page.getViewport({ scale: 1 });
+      const scale = Math.min(2.2, 1500 / Math.max(vp1.width, vp1.height));
+      const vp = page.getViewport({ scale });
+      const cv = document.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+      const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height);
+      await page.render({ canvasContext: ctx, viewport: vp }).promise;
+      let q = 0.85, blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', q));
+      const maxB = (S.imgLimits && S.imgLimits.maxInputBytes) || 5e6;
+      while (blob && blob.size > maxB && q > 0.4) { q -= 0.15; blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', q)); }
+      if (!imgs.length) imgFrom = p;
+      imgs.push(blob);
+      if (imgs.length >= maxImgs) flushImg(p);
+    }
+  }
+  flushTxt(pdf.numPages); flushImg(pdf.numPages);
+  return units;
+}
+
+async function askUnit(unit, fname, signal){
+  const pages = unit.from === unit.to ? 'la pagina ' + unit.from : 'le pagine ' + unit.from + '–' + unit.to;
+  if (unit.kind === 'text') {
+    return S.sample.json(PROMPT(`il testo di ${pages} del file «${fname}»`) + '\n\nTESTO:\n' + unit.text, { signal, modelTier: 'default' });
+  }
+  return S.sample.json(PROMPT(`${unit.images.length === 1 ? "l'immagine" : 'le ' + unit.images.length + ' immagini'} di ${pages} del file «${fname}» (scansioni o foto di schede e libri: leggile con attenzione, anche le tabelle)`), { signal, modelTier: 'default', images: unit.images });
+}
+
+function mergeInto(e, r){
+  const add = { v: 0, b: 0, g: 0 };
+  const key = s => noAcc(norm(s));
+  const vk = new Map(e.vocab.map(v => [key(v.fr), v]));
+  (r && Array.isArray(r.vocaboli) ? r.vocaboli : []).forEach(v => {
+    if (!v || !v.fr || !v.it) return;
+    const k = key(v.fr);
+    if (vk.has(k)) { const o = vk.get(k); if (!o.ex_fr && v.ex_fr) { o.ex_fr = v.ex_fr; o.ex_it = v.ex_it || ''; } return; }
+    const g = ['m','f','pl'].includes(v.genere) ? v.genere : '';
+    const it = { id: uid(), fr: String(v.fr).trim(), it: String(v.it).trim(), tipo: v.tipo || '', genere: g, tema: String(v.tema || 'Vocaboli').trim(), ex_fr: v.ex_fr || '', ex_it: v.ex_it || '' };
+    e.vocab.push(it); vk.set(k, it); add.v++;
+  });
+  const bk = new Map(e.verbs.map(v => [key(v.inf), v]));
+  (r && Array.isArray(r.verbi) ? r.verbi : []).forEach(v => {
+    if (!v || !v.inf || !v.tempi) return;
+    const tempi = {}; Object.entries(v.tempi).forEach(([t, f]) => { if (Array.isArray(f) && f.length) tempi[t] = f.map(String); });
+    if (!Object.keys(tempi).length) return;
+    const k = key(v.inf);
+    if (bk.has(k)) { const o = bk.get(k); Object.entries(tempi).forEach(([t, f]) => { if (!o.tempi[t]) o.tempi[t] = f; }); return; }
+    const it = { id: uid(), inf: String(v.inf).trim(), it: String(v.it || '').trim(), gruppo: String(v.gruppo || ''), aux: v.aux || '', tempi, nota: v.nota || '' };
+    e.verbs.push(it); bk.set(k, it); add.b++;
+  });
+  (r && Array.isArray(r.grammatica) ? r.grammatica : []).forEach(g => {
+    if (!g || !g.titolo) return;
+    const o = e.grammar.find(x => key(x.titolo) === key(g.titolo));
+    const ex = (Array.isArray(g.esercizi) ? g.esercizi : []).filter(x => x && x.domanda && (x.tipo === 'scelta' ? Array.isArray(x.opzioni) && x.opzioni.length > 1 : x.risposta));
+    if (o) { o.regole = o.regole.concat(g.regole || []); o.esempi = o.esempi.concat(g.esempi || []); o.esercizi = o.esercizi.concat(ex); return; }
+    e.grammar.push({ id: uid(), titolo: String(g.titolo), spiegazione: g.spiegazione || '', regole: Array.isArray(g.regole) ? g.regole : [], esempi: Array.isArray(g.esempi) ? g.esempi.filter(x => Array.isArray(x)) : [], esercizi: ex });
+    add.g++;
+  });
+  return add;
+}
+
+const ERR = { not_granted: 'Non hai permesso alla pagina di usare Claude. Ricarica la pagina e consenti quando te lo chiede.', rate_limited: 'Troppe richieste ravvicinate. Aspetta un minuto e riprova.', images_unavailable: 'Questa vista non può inviare immagini a Claude.', image_rejected: 'Un\'immagine della pagina non è stata accettata.', prompt_too_large: 'La parte di testo è troppo lunga.', invalid_json: 'La risposta non era leggibile.', session_expired: 'La sessione è scaduta: ricarica la pagina.', sampling_disabled: 'L\'uso di Claude dalle pagine è disattivato per il tuo account.' };
+const errText = e => (e && ERR[e.code]) || (e && e.message) || 'errore sconosciuto';
+
+$('#crGo').onclick = async () => {
+  if (crBusy || !crFiles.length || !S.sample) return;
+  const name = crTarget ? crTarget.name : ($('#crName').value.trim() || 'Étape ' + (S.etapes.length + 1));
+  let book = $('#crBook').value;
+  if (book === '__new') book = $('#crBookNew').value.trim().toUpperCase().replace(/\s+/g, '');
+  if (!crTarget && !book) { showCrNote('Scrivi il nome del nuovo libro, per esempio ADOMA3.', true); $('#crBookNew').focus(); return; }
+  const e = crTarget || { id: uid(), name, book, created: Date.now(), sources: [], vocab: [], verbs: [], grammar: [] };
+  crBusy = true; crAbort = new AbortController();
+  $('#crGo').disabled = true; $('#crStop').hidden = false; $('#crRun').hidden = false; $('#crNote').hidden = true; $('#crLog').innerHTML = ''; renderFiles();
+  const bar = $('#crBar'); bar.style.width = '2%';
+  let stopped = false, okUnits = 0, failUnits = 0;
+  const files = crFiles.slice();
+  try {
+    for (let fi = 0; fi < files.length && !stopped; fi++) {
+      const f = files[fi];
+      const line = log(`${f.name}: lettura delle pagine…`, 'run');
+      let units;
+      try { units = await fileToUnits(f, (p, n) => { line.textContent = `${f.name}: lettura pagina ${p} di ${n}…`; }); }
+      catch(err) { line.textContent = `${f.name}: non riesco a leggerlo (${err.message || err}).`; line.className = 'bad'; failUnits++; continue; }
+      line.textContent = `${f.name}: ${units.length} ${units.length === 1 ? 'parte' : 'parti'} da analizzare.`; line.className = '';
+      for (let ui = 0; ui < units.length; ui++) {
+        if (crAbort.signal.aborted) { stopped = true; break; }
+        const u = units[ui];
+        const pg = u.from === u.to ? 'pag. ' + u.from : 'pagg. ' + u.from + '–' + u.to;
+        const l = log(`  ${pg}: Claude sta leggendo…`, 'run');
+        const t0 = Date.now(); const tick = setInterval(() => { l.textContent = `  ${pg}: Claude sta leggendo… ${Math.round((Date.now() - t0) / 1000)} s`; }, 1000);
+        try {
+          let r;
+          try { r = await askUnit(u, f.name, crAbort.signal); }
+          catch(err) {
+            // risposta troppo lunga per più pagine: una nuova richiesta pagina per pagina
+            if (err && err.code === 'invalid_json' && u.kind === 'img' && u.images.length > 1) {
+              r = { vocaboli: [], verbi: [], grammatica: [] };
+              for (let k = 0; k < u.images.length; k++) {
+                const sub = await askUnit({ kind: 'img', images: [u.images[k]], from: u.from + k, to: u.from + k }, f.name, crAbort.signal);
+                ['vocaboli','verbi','grammatica'].forEach(x => { if (Array.isArray(sub[x])) r[x] = r[x].concat(sub[x]); });
+              }
+            } else throw err;
+          }
+          const a = mergeInto(e, r);
+          l.textContent = `  ${pg}: +${a.v} vocaboli, +${a.b} verbi, +${a.g} argomenti di grammatica`; l.className = 'ok'; okUnits++;
+        } catch(err) {
+          if (err && err.code === 'cancelled') { l.textContent = `  ${pg}: fermato.`; l.className = 'bad'; stopped = true; }
+          else { l.textContent = `  ${pg}: errore. ${errText(err)}`; l.className = 'bad'; failUnits++; if (err && ['not_granted','sampling_disabled','session_expired'].includes(err.code)) stopped = true; }
+        } finally { clearInterval(tick); }
+        bar.style.width = Math.round(((fi + (ui + 1) / units.length) / files.length) * 100) + '%';
+      }
+      if (!e.sources.includes(f.name)) e.sources.push(f.name);
+    }
+  } finally {
+    crBusy = false; $('#crStop').hidden = true;
+  }
+  const total = e.vocab.length + e.verbs.length + e.grammar.length;
+  if (total) {
+    if (!crTarget) S.etapes.push(e);
+    await persist(e);
+    S.cur = e.id; S.book = e.book || ''; S.tab = 'voc'; resetViewState();
+    log(`Salvata «${e.name}» in ${bookName(e.book)}: ${e.vocab.length} vocaboli, ${e.verbs.length} verbi, ${e.grammar.length} argomenti.`, 'ok');
+    if (failUnits) showCrNote(`Alcune parti non sono state lette (${failUnits}). Puoi riprovare con «Aggiungi PDF» caricando di nuovo quel file.`);
+    crFiles = []; renderFiles();
+    renderAll();
+  } else {
+    log('Non ho trovato contenuti da salvare.', 'bad');
+    renderFiles();
+  }
+  bar.style.width = '100%';
+};
+
+/* ================= vista étape ================= */
+const V = { tema: '', q: '', hideFr: false, hideIt: false, onlyNew: false, editId: null, delArm: null, etDelArm: false, renaming: false,
+            fc: { list: [], i: 0, flip: false, frFirst: true }, verbT: {}, ex: null, exMode: 'quiz', exOpt: {} };
+function resetViewState(){ Object.assign(V, { tema: '', q: '', editId: null, delArm: null, etDelArm: false, renaming: false, fc: { list: [], i: 0, flip: false, frFirst: true }, verbT: {}, ex: null }); }
+
+function renderAll(){
+  if (S.pendingRemote && !V.editId && !V.renaming && !(typeof crBusy !== 'undefined' && crBusy)) { const l = S.pendingRemote; S.pendingRemote = null; S.etapes = l; }
+  renderEtapes();
+  const e = curE();
+  $('#welcome').hidden = !!S.etapes.length || !!e || S.viewOnly();
+  const v = $('#view');
+  if (!e) { v.hidden = true; return; }
+  v.hidden = false;
+  const k = known(e.id); const nk = e.vocab.filter(x => k.has(x.id)).length;
+  const tabs = [['voc','Vocaboli',e.vocab.length],['fc','Flashcard',e.vocab.length],['verbi','Verbi',e.verbs.length],['gram','Grammatica',e.grammar.length],['ex','Esercizi','']];
+  v.innerHTML = `
+    <div class="et-head">
+      ${V.renaming ? `<div class="row" style="flex:1"><input class="inp big" id="rnInp" value="${esc(e.name)}" maxlength="60"><button class="btn primary" id="rnOk" type="button">Salva nome</button><button class="btn" id="rnNo" type="button">Annulla</button></div>`
+        : `<h2>${esc(e.name)}</h2>`}
+      ${S.viewOnly() ? '' : `<div class="row">
+        ${S.dl && !e.isExample ? `<button class="btn sm primary" id="eExp" type="button">Esporta questa étape</button>` : ''}
+        ${e.isExample ? '' : `<label class="movebox">Libro <select id="eBook">${bookList().filter(Boolean).map(b => `<option value="${esc(b)}"${(e.book || '') === b ? ' selected' : ''}>${esc(b)}</option>`).join('')}${e.book ? '' : '<option value="" selected>Senza libro</option>'}</select></label>
+        <button class="btn sm" id="eAdd" type="button">${IC.plus} Aggiungi PDF</button>
+        <button class="btn sm" id="eRen" type="button">${IC.edit} Rinomina</button>
+        <button class="btn sm danger${V.etDelArm ? ' armed' : ''}" id="eDel" type="button">${IC.del} ${V.etDelArm ? 'Conferma eliminazione' : 'Elimina'}</button>`}
+      </div>`}
+    </div>
+    <div class="row">${e.book ? `<span class="bkpill" style="${bookVars(e.book)}">${esc(e.book)}</span>` : ''}${e.sources.map(s => `<span class="chipx">${esc(s)}</span>`).join('')}${e.isExample ? '' : `<span class="chipx">creata il ${fmtDate(e.created)}</span>`}</div>
+    <div class="stats">
+      <div class="stat"><small>Vocaboli</small><b>${e.vocab.length}</b></div>
+      <div class="stat"><small>Verbi</small><b>${e.verbs.length}</b></div>
+      <div class="stat"><small>Grammatica</small><b>${e.grammar.length}</b></div>
+      <div class="stat k"><small>Vocaboli imparati</small><b>${nk}<span class="muted" style="font-size:15px"> / ${e.vocab.length}</span></b></div>
+    </div>
+    <div class="tabs" role="tablist">${tabs.map(([id, l, n]) => `<button class="tab" role="tab" type="button" data-tab="${id}" aria-selected="${S.tab === id}">${l}${n !== '' ? `<small>${n}</small>` : ''}</button>`).join('')}</div>
+    <div id="pane"></div>`;
+  v.querySelectorAll('[data-tab]').forEach(b => b.onclick = () => { S.tab = b.dataset.tab; V.ex = null; renderAll(); });
+  if ($('#eExp')) $('#eExp').onclick = () => exportHtml([e], $('#eExp'));
+  if (!ro(e)) {
+    $('#eBook').onchange = async ev => { e.book = ev.target.value; S.book = e.book; await persist(e); renderAll(); };
+    $('#eAdd').onclick = () => openCreator(e);
+    $('#eRen').onclick = () => { V.renaming = true; renderAll(); setTimeout(() => $('#rnInp') && $('#rnInp').select(), 30); };
+    $('#eDel').onclick = async () => {
+      if (!V.etDelArm) { V.etDelArm = true; renderAll(); setTimeout(() => { if (V.etDelArm) { V.etDelArm = false; renderAll(); } }, 4000); return; }
+      await removeEtape(e); { const r = etapesOf(S.book); S.cur = r.length ? r[0].id : null; } resetViewState(); renderAll();
+    };
+    if (V.renaming) {
+      const ok = async () => { const n = $('#rnInp').value.trim(); if (n) { e.name = n; await persist(e); } V.renaming = false; renderAll(); };
+      $('#rnOk').onclick = ok; $('#rnNo').onclick = () => { V.renaming = false; renderAll(); };
+      $('#rnInp').onkeydown = ev => { if (ev.key === 'Enter') ok(); if (ev.key === 'Escape') { V.renaming = false; renderAll(); } };
+    }
+  }
+  ({ voc: paneVoc, fc: paneFc, verbi: paneVerbi, gram: paneGram, ex: paneEx })[S.tab](e, $('#pane'));
+}
+
+const temi = e => { const m = new Map(); e.vocab.forEach(v => m.set(v.tema || 'Vocaboli', (m.get(v.tema || 'Vocaboli') || 0) + 1)); return [...m]; };
+const gcls = g => g === 'm' ? 'm' : g === 'f' ? 'f' : g === 'pl' ? 'pl' : '';
+const glabel = g => g === 'm' ? 'masc.' : g === 'f' ? 'femm.' : g === 'pl' ? 'plur.' : '';
+
+/* ---------- Vocaboli ---------- */
+function paneVoc(e, p){
+  const k = known(e.id);
+  const tl = temi(e);
+  const q = noAcc(norm(V.q));
+  const rows = e.vocab.filter(v => (!V.tema || v.tema === V.tema) && (!V.onlyNew || !k.has(v.id)) && (!q || noAcc(norm(v.fr + ' ' + v.it)).includes(q)));
+  let lastT = null;
+  p.innerHTML = `
+    <div class="row" style="margin-top:14px">
+      <div class="chips">${tl.length > 1 ? `<button class="chip" type="button" data-t="" aria-pressed="${!V.tema}">Tutti<small>${e.vocab.length}</small></button>` + tl.map(([t, n]) => `<button class="chip" type="button" data-t="${esc(t)}" aria-pressed="${V.tema === t}">${esc(t)}<small>${n}</small></button>`).join('') : ''}</div>
+      <label class="search">${IC.search}<input id="vq" type="search" placeholder="Cerca in francese o italiano" value="${esc(V.q)}"></label>
+    </div>
+    <div class="row split" style="margin-top:12px">
+      <div class="row">
+        <label class="chk"><input type="checkbox" id="hFr" ${V.hideFr ? 'checked' : ''}> Nascondi francese</label>
+        <label class="chk"><input type="checkbox" id="hIt" ${V.hideIt ? 'checked' : ''}> Nascondi italiano</label>
+        <label class="chk"><input type="checkbox" id="oNew" ${V.onlyNew ? 'checked' : ''}> Solo da imparare</label>
+      </div>
+      <div class="legend">Genere: <span class="g g-m">le · masc.</span><span class="g g-f">la · femm.</span><span class="g g-pl">les · plur.</span></div>
+    </div>
+    <div class="tbl-wrap" style="margin-top:12px">
+      <table id="vocTbl"><thead><tr><th>Francese</th><th>Italiano</th><th>Esempio</th><th><span class="sr">Azioni</span></th></tr></thead><tbody>
+      ${rows.length ? rows.map(v => {
+        let grp = '';
+        if (!V.tema && tl.length > 1 && v.tema !== lastT) { grp = `<tr class="grp"><td colspan="4">${esc(v.tema)}</td></tr>`; lastT = v.tema; }
+        if (V.editId === v.id) return grp + `<tr><td><input id="eFr" value="${esc(v.fr)}" aria-label="Francese"><select id="eG" class="inp" style="margin-top:4px;padding:4px 6px" aria-label="Genere"><option value="">—</option><option value="m"${v.genere==='m'?' selected':''}>masc.</option><option value="f"${v.genere==='f'?' selected':''}>femm.</option><option value="pl"${v.genere==='pl'?' selected':''}>plur.</option></select></td><td><input id="eIt" value="${esc(v.it)}" aria-label="Italiano"></td><td><input id="eEx" value="${esc(v.ex_fr)}" placeholder="frase francese" aria-label="Esempio francese"><input id="eExIt" value="${esc(v.ex_it)}" placeholder="traduzione" style="margin-top:4px" aria-label="Esempio italiano"></td><td class="act"><button class="btn sm primary" id="eSave" type="button">Salva</button> <button class="btn sm" id="eCancel" type="button">Annulla</button></td></tr>`;
+        const c = gcls(v.genere);
+        return grp + `<tr>
+          <td class="fr ${V.hideFr ? 'hidecol' : ''}" data-reveal><span class="${c ? 'c-' + c : ''}">${esc(v.fr)}</span><small>${[v.tipo, glabel(v.genere)].filter(Boolean).join(' · ')}</small></td>
+          <td class="it ${V.hideIt ? 'hidecol' : ''}" data-reveal><span>${esc(v.it)}</span></td>
+          <td class="ex">${v.ex_fr ? `<i>${esc(v.ex_fr)}</i><br>${esc(v.ex_it)}` : ''}</td>
+          <td class="act">
+            <button class="icbtn" type="button" data-say="${esc(v.fr)}" aria-label="Ascolta ${esc(v.fr)}">${IC.speak}</button>
+            <button class="icbtn${k.has(v.id) ? ' on' : ''}" type="button" data-kn="${v.id}" aria-label="Segna come imparato" title="Imparato">${IC.star}</button>
+            ${ro(e) ? '' : `<button class="icbtn" type="button" data-ed="${v.id}" aria-label="Modifica" title="Modifica">${IC.edit}</button>
+            <button class="icbtn${V.delArm === v.id ? ' armed' : ''}" type="button" data-dl="${v.id}" aria-label="Elimina" title="${V.delArm === v.id ? 'Clicca di nuovo per eliminare' : 'Elimina'}">${IC.del}</button>`}
+          </td></tr>`;
+      }).join('') : `<tr><td colspan="4" class="empty">${e.vocab.length ? 'Nessun vocabolo corrisponde ai filtri.' : 'In questa étape non ci sono vocaboli.'}</td></tr>`}
+      </tbody></table>
+    </div>`;
+  p.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { V.tema = b.dataset.t; renderAll(); });
+  const vq = $('#vq'); vq.oninput = () => { V.q = vq.value; const pos = vq.selectionStart; renderAll(); const n = $('#vq'); n.focus(); n.setSelectionRange(pos, pos); };
+  $('#hFr').onchange = ev => { V.hideFr = ev.target.checked; renderAll(); };
+  $('#hIt').onchange = ev => { V.hideIt = ev.target.checked; renderAll(); };
+  $('#oNew').onchange = ev => { V.onlyNew = ev.target.checked; renderAll(); };
+  p.querySelectorAll('.hidecol').forEach(td => td.onclick = () => td.classList.remove('hidecol'));
+  p.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
+  p.querySelectorAll('[data-kn]').forEach(b => b.onclick = () => { setKnown(e.id, b.dataset.kn, !known(e.id).has(b.dataset.kn)); renderAll(); });
+  p.querySelectorAll('[data-ed]').forEach(b => b.onclick = () => { V.editId = b.dataset.ed; renderAll(); setTimeout(() => $('#eFr') && $('#eFr').focus(), 20); });
+  p.querySelectorAll('[data-dl]').forEach(b => b.onclick = async () => {
+    if (V.delArm !== b.dataset.dl) { V.delArm = b.dataset.dl; renderAll(); return; }
+    e.vocab = e.vocab.filter(x => x.id !== b.dataset.dl); V.delArm = null; await persist(e); renderAll();
+  });
+  if (V.editId) {
+    $('#eSave').onclick = async () => {
+      const v = e.vocab.find(x => x.id === V.editId);
+      if (v) { v.fr = $('#eFr').value.trim() || v.fr; v.it = $('#eIt').value.trim() || v.it; v.genere = $('#eG').value; v.ex_fr = $('#eEx').value.trim(); v.ex_it = $('#eExIt').value.trim(); await persist(e); }
+      V.editId = null; renderAll();
+    };
+    $('#eCancel').onclick = () => { V.editId = null; renderAll(); };
+  }
+}
+
+/* ---------- Flashcard ---------- */
+function paneFc(e, p){
+  const tl = temi(e); const k = known(e.id);
+  const build = () => { V.fc.done = false; V.fc.list = shuffle(e.vocab.filter(v => (!V.tema || v.tema === V.tema) && (!V.onlyNew || !k.has(v.id)))); V.fc.i = 0; V.fc.flip = false; };
+  if (!V.fc.done && (!V.fc.list.length || V.fc.list.some(x => !e.vocab.includes(x)))) build();
+  const L = V.fc.list, c = V.fc.done ? null : L[V.fc.i];
+  p.innerHTML = `
+    <div class="row" style="margin-top:14px">
+      <div class="chips">${tl.length > 1 ? `<button class="chip" type="button" data-t="" aria-pressed="${!V.tema}">Tutti</button>` + tl.map(([t]) => `<button class="chip" type="button" data-t="${esc(t)}" aria-pressed="${V.tema === t}">${esc(t)}</button>`).join('') : ''}</div>
+    </div>
+    <div class="row split" style="margin-top:10px">
+      <div class="seg" role="group" aria-label="Lato visibile"><button type="button" data-d="1" aria-pressed="${V.fc.frFirst}">Francese → Italiano</button><button type="button" data-d="0" aria-pressed="${!V.fc.frFirst}">Italiano → Francese</button></div>
+      <label class="chk"><input type="checkbox" id="oNew2" ${V.onlyNew ? 'checked' : ''}> Solo da imparare</label>
+    </div>
+    <div class="fc-area" style="margin-top:16px">
+      ${c ? (() => {
+        const g = gcls(c.genere);
+        const fr = `<div class="fc-word ${g ? 'c-' + g : ''}">${esc(c.fr)}</div><div class="fc-sub">${[c.tipo, glabel(c.genere)].filter(Boolean).join(' · ')}</div>${c.ex_fr ? `<div class="fc-ex">${esc(c.ex_fr)}</div>` : ''}`;
+        const it = `<div class="fc-word">${esc(c.it)}</div>${c.ex_it ? `<div class="fc-ex">${esc(c.ex_it)}</div>` : ''}`;
+        return `<button class="fc${V.fc.flip ? ' flip' : ''}" id="fcCard" type="button" aria-label="Gira la carta"><div class="fc-in">
+          <div class="face ${V.fc.frFirst ? (g ? 'g-' + g : '') : ''}"><span class="fc-corner">${esc(c.tema)}</span>${V.fc.frFirst ? fr : it}<span class="fc-tap">Clicca o premi spazio per girare</span></div>
+          <div class="face back ${!V.fc.frFirst ? (g ? 'g-' + g : '') : ''}"><span class="fc-corner">${esc(c.tema)}</span>${V.fc.frFirst ? it : fr}</div>
+        </div></button>
+        <div class="fc-bar">
+          <button class="btn" id="fcPrev" type="button" ${V.fc.i ? '' : 'disabled'}>Indietro</button>
+          <button class="btn" id="fcSay" type="button">${IC.speak} Ascolta</button>
+          <button class="btn badb" id="fcNo" type="button">Da ripassare</button>
+          <button class="btn okb" id="fcYes" type="button">${IC.check} Lo so</button>
+        </div>
+        <div class="ptext">${V.fc.i + 1} / ${L.length}${k.has(c.id) ? ' · già imparato' : ''}</div>`;
+      })() : `<div class="done-card"><div class="big">${L.length ? 'Fatto!' : '—'}</div><p class="muted">${e.vocab.length ? 'Nessuna carta con questi filtri. Togli «Solo da imparare» o scegli un altro tema.' : 'In questa étape non ci sono vocaboli.'}</p></div>`}
+            <button class="btn" id="fcMix" type="button">Mescola e ricomincia</button>
+    </div>`;
+  p.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { V.tema = b.dataset.t; build(); renderAll(); });
+  p.querySelectorAll('[data-d]').forEach(b => b.onclick = () => { V.fc.frFirst = b.dataset.d === '1'; V.fc.flip = false; renderAll(); });
+  $('#oNew2').onchange = ev => { V.onlyNew = ev.target.checked; build(); renderAll(); };
+  $('#fcMix').onclick = () => { build(); renderAll(); };
+  if (!c) return;
+  const next = () => { V.fc.i++; V.fc.flip = false; if (V.fc.i >= L.length) V.fc.done = true; renderAll(); };
+  $('#fcCard').onclick = () => { V.fc.flip = !V.fc.flip; $('#fcCard').classList.toggle('flip', V.fc.flip); };
+  $('#fcSay').onclick = () => say(c.fr);
+  $('#fcPrev').onclick = () => { V.fc.i = Math.max(0, V.fc.i - 1); V.fc.flip = false; renderAll(); };
+  $('#fcYes').onclick = () => { setKnown(e.id, c.id, true); next(); };
+  $('#fcNo').onclick = () => { setKnown(e.id, c.id, false); next(); };
+}
+document.addEventListener('keydown', ev => {
+  if (S.tab !== 'fc' || /INPUT|TEXTAREA|SELECT/.test(document.activeElement && document.activeElement.tagName)) return;
+  const c = $('#fcCard'); if (!c) return;
+  if (ev.key === ' ') { ev.preventDefault(); c.click(); }
+  if (ev.key === 'ArrowRight') $('#fcYes').click();
+  if (ev.key === 'ArrowLeft') $('#fcNo').click();
+});
+
+/* ---------- Verbi ---------- */
+const PRON = /^(je |j'|tu |il\/elle\/on |il\/elle |il |elle |on |nous |vous |ils\/elles |ils |elles |que je |que j'|que tu |qu'il |que nous |que vous |qu'ils )/i;
+function splitForm(f){ const s = String(f).trim(); const m = s.match(PRON); return m ? [m[0], s.slice(m[0].length)] : ['', s]; }
+function paneVerbi(e, p){
+  if (!e.verbs.length) { p.innerHTML = `<div class="empty">In questa étape non ci sono verbi da coniugare. I verbi delle liste si trovano tra i vocaboli.</div>`; return; }
+  p.innerHTML = `<p class="muted" style="margin:14px 0 12px">Clicca sull'altoparlante per sentire la forma. In «Esercizi → Coniuga» puoi allenarti a scriverle.</p><div class="verbs">${e.verbs.map(v => {
+    const tn = Object.keys(v.tempi); const t = V.verbT[v.id] && v.tempi[V.verbT[v.id]] ? V.verbT[v.id] : tn[0];
+    return `<article class="verb">
+      <div class="verb-h"><div><b>${esc(v.inf)}</b><p>${esc(v.it)}</p></div>
+        <div class="row" style="gap:4px">${v.gruppo ? `<span class="chipx">${esc(v.gruppo)}° gruppo</span>` : ''}${v.aux ? `<span class="chipx">aus. ${esc(v.aux)}</span>` : ''}</div>
+        <button class="mini" type="button" data-say="${esc(v.inf)}" aria-label="Ascolta ${esc(v.inf)}">${IC.speak}</button></div>
+      ${tn.length > 1 ? `<div class="tns">${tn.map(x => `<button type="button" data-v="${v.id}" data-tn="${esc(x)}" aria-pressed="${x === t}">${esc(x)}</button>`).join('')}</div>` : `<div class="tns"><span class="lbl">${esc(t)}</span></div>`}
+      <ul class="conj">${v.tempi[t].map(f => { const [pr, rest] = splitForm(f); return `<li><span><em>${esc(pr)}</em><b>${esc(rest)}</b></span><button class="mini" type="button" data-say="${esc(f)}" aria-label="Ascolta ${esc(f)}">${IC.speak}</button></li>`; }).join('')}</ul>
+      ${v.nota ? `<div class="vnote">${esc(v.nota)}</div>` : ''}
+    </article>`;
+  }).join('')}</div>`;
+  p.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
+  p.querySelectorAll('[data-tn]').forEach(b => b.onclick = () => { V.verbT[b.dataset.v] = b.dataset.tn; renderAll(); });
+}
+
+/* ---------- Grammatica ---------- */
+const safeRich = s => esc(s).replace(/&lt;(\/?)b&gt;/g, '<$1b>');
+function paneGram(e, p){
+  if (!e.grammar.length) { p.innerHTML = `<div class="empty">In questa étape non ci sono argomenti di grammatica.</div>`; return; }
+  p.innerHTML = `<div class="gram" style="margin-top:14px">${e.grammar.map(g => `
+    <article class="gcard">
+      <h3>${esc(g.titolo)}</h3>
+      ${g.spiegazione ? `<p>${safeRich(g.spiegazione)}</p>` : ''}
+      ${g.regole.length ? `<ul>${g.regole.map(r => `<li>${safeRich(r)}</li>`).join('')}</ul>` : ''}
+      ${g.esempi.length ? `<div class="tbl-wrap"><table class="extbl"><tbody>${g.esempi.map(x => `<tr><td>${esc(x[0])} <button class="mini" type="button" data-say="${esc(x[0])}" aria-label="Ascolta">${IC.speak}</button></td><td>${esc(x[1] || '')}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      <div class="row">${g.esercizi.length ? `<button class="btn primary sm" type="button" data-gx="${g.id}">Esercitati (${g.esercizi.length} esercizi)</button>` : ''}
+      ${ro(e) ? '' : `<button class="btn sm danger${V.delArm === g.id ? ' armed' : ''}" type="button" data-gdl="${g.id}">${IC.del} ${V.delArm === g.id ? 'Conferma' : 'Togli argomento'}</button>`}</div>
+    </article>`).join('')}</div>`;
+  p.querySelectorAll('[data-say]').forEach(b => b.onclick = () => say(b.dataset.say));
+  p.querySelectorAll('[data-gx]').forEach(b => b.onclick = () => { S.tab = 'ex'; V.exMode = 'gram'; V.exOpt.gram = b.dataset.gx; V.ex = null; renderAll(); startEx(e); });
+  p.querySelectorAll('[data-gdl]').forEach(b => b.onclick = async () => {
+    if (V.delArm !== b.dataset.gdl) { V.delArm = b.dataset.gdl; renderAll(); return; }
+    e.grammar = e.grammar.filter(x => x.id !== b.dataset.gdl); V.delArm = null; await persist(e); renderAll();
+  });
+}
+
+/* ---------- Esercizi ---------- */
+function exModes(e){
+  const m = [];
+  if (e.vocab.length >= 2) m.push(['quiz','Quiz vocaboli']);
+  if (e.vocab.length) m.push(['scrivi','Scrivi in francese']);
+  if (e.verbs.length) m.push(['coniuga','Coniuga i verbi']);
+  if (e.grammar.some(g => g.esercizi.length)) m.push(['gram','Grammatica']);
+  return m;
+}
+function buildItems(e){
+  const o = V.exOpt, n = o.n || 10;
+  const pool = e.vocab.filter(v => !o.tema || v.tema === o.tema);
+  const cut = a => n === 'all' ? a : a.slice(0, n);
+  if (V.exMode === 'quiz') {
+    const dir = o.dir || 'fr';
+    return cut(shuffle(pool)).map(v => {
+      const same = e.vocab.filter(x => x.id !== v.id && (x.tipo === v.tipo || !v.tipo));
+      const others = shuffle(same.length >= 3 ? same : e.vocab.filter(x => x.id !== v.id)).slice(0, 3);
+      const right = dir === 'fr' ? v.it : v.fr;
+      const opts = shuffle([v, ...others]).map(x => dir === 'fr' ? x.it : x.fr);
+      return { kind: 'mc', show: dir === 'fr' ? v.fr : v.it, sub: dir === 'fr' ? 'Che cosa significa?' : 'Come si dice in francese?', speak: dir === 'fr' ? v.fr : '', opts, ans: opts.indexOf(right), sol: right, g: v.genere, label: v.fr + ' = ' + v.it };
+    });
+  }
+  if (V.exMode === 'scrivi') return cut(shuffle(pool)).map(v => ({ kind: 'write', show: v.it, sub: 'Scrivi in francese' + (v.genere ? ' (con l\'articolo)' : ''), ans: v.fr.replace(/\s*\/\s*/g, '|'), alt: [], sol: v.fr, speakAfter: v.fr, label: v.it + ' = ' + v.fr }));
+  if (V.exMode === 'coniuga') {
+    const tn = o.tempo || '';
+    const items = [];
+    e.verbs.forEach(v => Object.entries(v.tempi).forEach(([t, fs]) => { if (tn && t !== tn) return; fs.forEach(f => { const [pr, rest] = splitForm(f); if (rest) items.push({ kind: 'write', show: (pr ? pr.trim() + ' ___' : '___'), sub: `${v.inf} (${v.it}) · ${t}`, ans: rest, alt: [], sol: f, speakAfter: f, label: f }); }); }));
+    return cut(shuffle(items));
+  }
+  const gs = e.grammar.filter(g => !o.gram || g.id === o.gram);
+  const its = [];
+  gs.forEach(g => g.esercizi.forEach(x => {
+    if (x.tipo === 'scelta') its.push({ kind: 'mc', show: x.domanda, sub: g.titolo, opts: x.opzioni.map(String), ans: +x.corretta || 0, sol: x.opzioni[+x.corretta || 0], it: x.it, label: x.domanda + ' → ' + x.opzioni[+x.corretta || 0] });
+    else its.push({ kind: 'write', show: x.domanda, sub: (x.tipo === 'traduci' ? 'Traduci in francese · ' : 'Completa · ') + g.titolo, ans: x.risposta, alt: x.alt || [], sol: x.risposta, it: x.tipo === 'traduci' ? '' : x.it, label: x.domanda + ' → ' + x.risposta });
+  }));
+  return cut(shuffle(its));
+}
+function startEx(e){ const items = buildItems(e); V.ex = { items, i: 0, ok: 0, wrong: [], state: null }; renderAll(); }
+function paneEx(e, p){
+  const modes = exModes(e);
+  if (!modes.length) { p.innerHTML = '<div class="empty">Non ci sono ancora contenuti per gli esercizi.</div>'; return; }
+  if (!modes.find(m => m[0] === V.exMode)) V.exMode = modes[0][0];
+  const o = V.exOpt, tl = temi(e);
+  const tenses = [...new Set(e.verbs.flatMap(v => Object.keys(v.tempi)))];
+  let setup = `<div class="setup">`;
+  if (V.exMode === 'quiz' || V.exMode === 'scrivi') setup += tl.length > 1 ? `<label>Tema <select id="xTema"><option value="">Tutti</option>${tl.map(([t]) => `<option${o.tema === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>` : '';
+  if (V.exMode === 'quiz') setup += `<label>Direzione <select id="xDir"><option value="fr"${o.dir !== 'it' ? ' selected' : ''}>francese → italiano</option><option value="it"${o.dir === 'it' ? ' selected' : ''}>italiano → francese</option></select></label>`;
+  if (V.exMode === 'coniuga' && tenses.length > 1) setup += `<label>Tempo <select id="xTempo"><option value="">Tutti</option>${tenses.map(t => `<option${o.tempo === t ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+  if (V.exMode === 'gram') setup += `<label>Argomento <select id="xGram"><option value="">Tutti</option>${e.grammar.filter(g => g.esercizi.length).map(g => `<option value="${g.id}"${o.gram === g.id ? ' selected' : ''}>${esc(g.titolo)}</option>`).join('')}</select></label>`;
+  setup += `<label>Domande <select id="xN">${[10, 20, 'all'].map(n => `<option value="${n}"${String(o.n || 10) === String(n) ? ' selected' : ''}>${n === 'all' ? 'tutte' : n}</option>`).join('')}</select></label><button class="btn primary" id="xGo" type="button">${V.ex ? 'Ricomincia' : 'Inizia'}</button></div>`;
+  p.innerHTML = `<div style="display:flex;flex-direction:column;gap:14px;margin-top:14px;align-items:center">
+    <div class="seg" role="group" aria-label="Tipo di esercizio">${modes.map(([id, l]) => `<button type="button" data-m="${id}" aria-pressed="${V.exMode === id}">${l}</button>`).join('')}</div>
+    ${setup}<div id="exBox" style="width:100%"></div></div>`;
+  p.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { V.exMode = b.dataset.m; V.ex = null; renderAll(); });
+  const bind = (id, key, num) => { const el = $(id); if (el) el.onchange = () => { o[key] = num && el.value !== 'all' ? +el.value : el.value; V.ex = null; renderAll(); }; };
+  bind('#xTema', 'tema'); bind('#xDir', 'dir'); bind('#xTempo', 'tempo'); bind('#xGram', 'gram'); bind('#xN', 'n', true);
+  $('#xGo').onclick = () => startEx(e);
+  renderExItem(e);
+}
+function renderExItem(e){
+  const box = $('#exBox'); const X = V.ex;
+  if (!X) { box.innerHTML = '<p class="muted" style="text-align:center">Scegli le opzioni e premi «Inizia».</p>'; return; }
+  if (!X.items.length) { box.innerHTML = '<div class="empty">Nessuna domanda con queste opzioni.</div>'; return; }
+  if (X.i >= X.items.length) {
+    const pct = Math.round(X.ok / X.items.length * 100);
+    box.innerHTML = `<div class="ex-card"><div class="done-card"><div class="big">${X.ok} / ${X.items.length}</div><p>${pct >= 90 ? 'Bravissimo!' : pct >= 70 ? 'Bene, ancora un piccolo ripasso.' : 'Ripassa e riprova: migliora ogni volta.'}</p>
+      ${X.wrong.length ? `<span class="lbl">Da ripassare</span><div class="mistakes">${X.wrong.map(w => `<span>${esc(w)}</span>`).join('')}</div>` : ''}
+      <div class="row" style="justify-content:center">${X.wrong.length ? '<button class="btn" id="xRedo" type="button">Rifai solo gli errori</button>' : ''}<button class="btn primary" id="xAgain" type="button">Nuovo giro</button></div></div></div>`;
+    $('#xAgain').onclick = () => startEx(e);
+    if ($('#xRedo')) $('#xRedo').onclick = () => { const w = new Set(X.wrongItems); V.ex = { items: shuffle(X.items.filter(it => w.has(it))), i: 0, ok: 0, wrong: [], state: null }; renderExItem(e); };
+    return;
+  }
+  const it = X.items[X.i];
+  const head = `<div class="progress" style="max-width:640px"><i style="width:${X.i / X.items.length * 100}%"></i></div><div class="ptext">Domanda ${X.i + 1} di ${X.items.length} · corrette ${X.ok}</div>`;
+  const g = gcls(it.g);
+  const prompt = `<div class="ex-prompt"><span class="tag">${esc(it.sub)}</span><div class="fc-word ${V.exMode === 'quiz' && V.exOpt.dir !== 'it' && g ? 'c-' + g : ''}">${esc(it.show)}</div>${it.it ? `<span class="muted">${esc(it.it)}</span>` : ''}${it.speak ? `<button class="btn sm" id="xSay" type="button">${IC.speak} Ascolta</button>` : ''}</div>`;
+  if (it.kind === 'mc') {
+    box.innerHTML = `<div class="ex-card">${head}${prompt}<div class="opts">${it.opts.map((op, i) => `<button class="opt" type="button" data-o="${i}">${esc(op)}</button>`).join('')}</div><div id="xFb" style="width:100%"></div></div>`;
+    box.querySelectorAll('[data-o]').forEach(b => b.onclick = () => {
+      const ch = +b.dataset.o, right = ch === it.ans;
+      box.querySelectorAll('[data-o]').forEach(x => { x.disabled = true; if (+x.dataset.o === it.ans) x.classList.add('ok'); });
+      if (!right) b.classList.add('bad');
+      finish(e, right, it);
+    });
+  } else {
+    box.innerHTML = `<div class="ex-card">${head}${prompt}
+      <input class="answer" id="xAns" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="La tua risposta">
+      <div class="keys">${['é','è','ê','ë','à','â','ç','î','ï','ô','ù','û','œ',"'"].map(c => `<button class="key" type="button" data-k="${c}">${c}</button>`).join('')}</div>
+      <div class="row" style="justify-content:center"><button class="btn primary" id="xCheck" type="button">Controlla</button><button class="btn" id="xSkip" type="button">Non lo so</button></div>
+      <div id="xFb" style="width:100%"></div></div>`;
+    const inp = $('#xAns'); inp.focus();
+    box.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { const s = inp.selectionStart, en = inp.selectionEnd; inp.value = inp.value.slice(0, s) + b.dataset.k + inp.value.slice(en); inp.focus(); inp.setSelectionRange(s + 1, s + 1); });
+    const go = skip => {
+      if (X.state) return;
+      const r = skip ? 'bad' : check(inp.value, it.ans, it.alt);
+      inp.classList.add(r); inp.readOnly = true;
+      box.querySelectorAll('.key,#xCheck,#xSkip').forEach(b => b.disabled = true);
+      finish(e, r !== 'bad', it, r);
+    };
+    $('#xCheck').onclick = () => go(false); $('#xSkip').onclick = () => go(true);
+    inp.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); X.state ? next(e) : go(false); } };
+  }
+  if ($('#xSay')) $('#xSay').onclick = () => say(it.speak);
+}
+function finish(e, right, it, r){
+  const X = V.ex; X.state = 'done';
+  if (right) X.ok++; else { X.wrong.push(it.label); (X.wrongItems = X.wrongItems || []).push(it); }
+  const fb = $('#xFb');
+  const sol = `<span class="sol">${esc(it.sol)}</span>`;
+  fb.innerHTML = `<div class="fb ${r === 'near' ? 'mid' : right ? 'ok' : 'bad'}">${r === 'near' ? 'Quasi giusto: controlla gli accenti → ' + sol : right ? 'Giusto!' + (it.kind === 'write' ? ' ' + sol : '') : 'Risposta giusta: ' + sol}</div>
+    <div class="row" style="justify-content:center;margin-top:10px">${it.speakAfter ? `<button class="btn sm" id="xSay2" type="button">${IC.speak} Ascolta</button>` : ''}<button class="btn primary" id="xNext" type="button">Avanti</button></div>`;
+  if ($('#xSay2')) $('#xSay2').onclick = () => say(it.speakAfter);
+  $('#xNext').onclick = () => next(e); $('#xNext').focus();
+}
+function next(e){ V.ex.i++; V.ex.state = null; renderExItem(e); }
+
+/* ================= avvio ================= */
+$('#wNew').onclick = () => openCreator(null);
+$('#loadRetry').onclick = () => location.reload();
+$('#previewBtn').onclick = () => {
+  S.preview = !S.preview; closeCreator(); resetViewState(); S.tab = 'voc';
+  if (S.viewOnly()) { const bl = bookList(); if (!bl.includes(S.book)) S.book = bl[0] ?? ''; }
+  const c = curE(); if (!c || (c.book || '') !== S.book) { const f = etapesOf(S.book)[0]; S.cur = f ? f.id : (S.viewOnly() || S.etapes.length ? null : 'esempio'); }
+  paintRole(); renderAll();
+};
+(async () => {
+  renderAll();
+  $('#storeTag').textContent = 'Caricamento…';
+  await initStore();
+  if (S.etapes.length) {
+    const last = S.etapes[S.etapes.length - 1];
+    S.book = S.viewOnly() ? (bookList()[0] ?? '') : (last.book || '');
+    const first = S.viewOnly() ? etapesOf(S.book)[0] : last;
+    S.cur = first ? first.id : null;
+  } else S.cur = S.viewOnly() ? null : 'esempio';
+  renderAll();
+})();
+})();
+</script></body></html>
