@@ -143,6 +143,10 @@ details.help ol{margin:6px 0;padding-left:1.3rem}
 /* ================= impostazioni ================= */
 const OWNER = 'LK-66', REPO = 'Laboratorio-schede-didattiche', BRANCH = 'main', LIST = 'contenuti.json';
 const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
+/* copia salvata sul computer: elenco e file arrivano sempre dal sito online */
+const SITE = `https://${OWNER.toLowerCase()}.github.io/${REPO}/`;
+const BASE = /github\.io$/.test(location.hostname) || location.hostname === 'localhost' ? '' : SITE;
+const U = f => BASE + f;
 const MAXB = 25 * 1024 * 1024;
 const THEMES = [[/scien|biolog|natur|corpo|chimic|fisic/i,'#C62F3A','🔬'],[/geograf/i,'#1F8A4C','🌍'],[/stori/i,'#B86E00','🏛️'],[/matem|geometr|aritm/i,'#6A4BC4','📐'],[/italian/i,'#2457A6','📖'],[/tedesc/i,'#2457A6','🇩🇪'],[/frances/i,'#2457A6','🇫🇷'],[/ingles/i,'#2457A6','🇬🇧'],[/lingu|letter/i,'#2457A6','💬'],[/music/i,'#B5408A','🎵'],[/arte|disegno/i,'#B5408A','🎨']];
 const theme = s => { const t = THEMES.find(x => x[0].test(s || '')); return t ? { c: t[1], e: t[2] } : { c: '#1D7F86', e: '📘' }; };
@@ -186,16 +190,16 @@ function topicHTML(tp, t){
   const dashes = tp.its.filter(x => x.kind === 'dash' || x.kind === 'html');
   const files = tp.its.filter(x => x.kind === 'image' || x.kind === 'pdf');
   return `<article class="topic" style="--k:${t.c}"><h3>${esc(tp.k)}<span class="when">${tp.last ? fmtDate(tp.last) : ''}</span></h3>
-    ${dashes.map(d => `<div style="display:flex;gap:6px;align-items:center"><a class="dash" style="flex:1" href="${esc(d.file)}"><span class="em" aria-hidden="true">${esc(d.emoji || (d.kind === 'dash' ? t.e : '🌐'))}</span><span>${esc(d.title)}<small>${d.kind === 'dash' ? 'Scheda interattiva' : 'Pagina interattiva'}</small></span></a>${edBtns(d)}</div>`).join('')}
-    ${files.length ? `<div class="files">${files.map(f => `<div class="file"><button class="th" data-view="${f.id}" aria-label="Apri ${esc(f.title)}">${f.kind === 'image' ? `<img src="${esc(f.file)}" alt="" loading="lazy">` : `<span class="ic" aria-hidden="true">📄</span>`}</button>
-      <span class="nm" title="${esc(f.title)}">${esc(f.title)}</span><span class="act"><a href="${esc(f.file)}" download="${esc(dlName(f))}">⬇ Scarica</a>${edBtns(f)}</span></div>`).join('')}</div>` : ''}
+    ${dashes.map(d => `<div style="display:flex;gap:6px;align-items:center"><a class="dash" style="flex:1" href="${esc(U(d.file))}"><span class="em" aria-hidden="true">${esc(d.emoji || (d.kind === 'dash' ? t.e : '🌐'))}</span><span>${esc(d.title)}<small>${d.kind === 'dash' ? 'Scheda interattiva' : 'Pagina interattiva'}</small></span></a>${edBtns(d)}</div>`).join('')}
+    ${files.length ? `<div class="files">${files.map(f => `<div class="file"><button class="th" data-view="${f.id}" aria-label="Apri ${esc(f.title)}">${f.kind === 'image' ? `<img src="${esc(U(f.file))}" alt="" loading="lazy">` : `<span class="ic" aria-hidden="true">📄</span>`}</button>
+      <span class="nm" title="${esc(f.title)}">${esc(f.title)}</span><span class="act"><a href="${esc(U(f.file))}" download="${esc(dlName(f))}" target="_blank" rel="noopener">⬇ Scarica</a>${edBtns(f)}</span></div>`).join('')}</div>` : ''}
   </article>`;
 }
 function dlName(f){ const ext = (f.file.split('.').pop() || '').toLowerCase(); return slug(f.title) + '.' + ext; }
 function view(it){
-  if (it.kind === 'pdf') { window.open(it.file, '_blank', 'noopener'); return; }
+  if (it.kind === 'pdf') { window.open(U(it.file), '_blank', 'noopener'); return; }
   const lb = document.createElement('div'); lb.className = 'lb'; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-label', it.title);
-  lb.innerHTML = `<img src="${esc(it.file)}" alt="${esc(it.title)}"><div class="cap">${esc(it.title)}</div><div class="bar"><a href="${esc(it.file)}" download="${esc(dlName(it))}">⬇ Scarica</a><a href="${esc(it.file)}" target="_blank" rel="noopener">Apri a schermo intero</a><button>Chiudi</button></div>`;
+  lb.innerHTML = `<img src="${esc(U(it.file))}" alt="${esc(it.title)}"><div class="cap">${esc(it.title)}</div><div class="bar"><a href="${esc(U(it.file))}" download="${esc(dlName(it))}" target="_blank" rel="noopener">⬇ Scarica</a><a href="${esc(U(it.file))}" target="_blank" rel="noopener">Apri a schermo intero</a><button>Chiudi</button></div>`;
   lb.addEventListener('click', e => { if (e.target === lb || e.target.tagName === 'BUTTON') lb.remove(); });
   document.addEventListener('keydown', function k(e){ if (e.key === 'Escape') { lb.remove(); document.removeEventListener('keydown', k); } });
   document.body.appendChild(lb);
@@ -226,7 +230,7 @@ async function loadList(fromApi){
     const r = await gh('GET', LIST);
     SHA = r ? r.sha : null; ITEMS = r ? JSON.parse(b64dec(r.content)) : [];
   } else {
-    const r = await fetch(LIST + '?t=' + Date.now(), { cache: 'no-store' });
+    const r = await fetch(U(LIST) + '?t=' + Date.now(), { cache: 'no-store' });
     ITEMS = r.ok ? await r.json() : [];
   }
   render();
@@ -331,7 +335,7 @@ function prepHtml(text, q){
       const d = JSON.parse(s.slice(0, end));
       info = { kind: 'dash', title: (q.auto && d.title) || q.title, emoji: d.emoji || '' };
     } catch(_) { info.kind = 'dash'; }
-  } else { const m = /<title>([^<]{2,120})<\/title>/i.exec(text); if (m && q.auto) info.title = m[1].trim(); }
+  } else { const m = /<title>([^<]{2,120})<\/title>/i.exec(text); if (m && q.auto) { const t = document.createElement('textarea'); t.innerHTML = m[1]; info.title = t.value.trim(); } }
   if (!/Tutte le schede/.test(text)) text = text.replace(/<body([^>]*)>/i, `<body$1><a href="../" style="display:inline-block;margin:10px 12px 0;font:700 15px Nunito,system-ui,sans-serif;color:#2457A6;text-decoration:none">← Tutte le schede</a>`);
   return { text, info };
 }
@@ -408,7 +412,7 @@ $('#q').addEventListener('input', render);
 $('#chips').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (b) { subj = b.dataset.s; render(); } });
 
 /* avvio: con ?docente si apre l'area docente */
-loadList(false).catch(() => { $('#list').innerHTML = '<p class="empty">Non riesco a caricare l’elenco. Riprova più tardi.</p>'; });
+loadList(false).catch(() => { $('#list').innerHTML = `<p class="empty">Non riesco a caricare l’elenco: controlla la connessione a internet. <a href="${SITE}">Apri il sito</a></p>`; });
 if (/[?&]docente\b/.test(location.search) || location.hash === '#docente') openTeach();
 </script>
 </body>
